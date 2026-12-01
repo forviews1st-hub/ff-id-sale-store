@@ -303,7 +303,7 @@
   <footer>
     <div class="footer-links">
       <a onclick="openLegal('privacy')">Privacy Policy</a> <span>·</span>
-      <a onclick="openLegal('terms')">Terms of Service</a> <span>·</span>
+      <a onclick="openLegal('terms')">Terms of Service</a> <span>•</span>
       <a href="mailto:Support@ffidstore.com">Contact</a>
     </div>
     <div class="copyright">© 2026 FF ID Store. All rights reserved.</div>
@@ -601,14 +601,9 @@
         
         const viewerBase = viewerState[acc.id] ? viewerState[acc.id].current : 50;
 
-        // Yahan poster aur video source tag add kiya hai taaki Drive/Cloudinary dono chal sake
+        // Google Drive ke liye iframe tag
         const mediaHtml = acc.video ? `
-            <video muted loop autoplay playsinline webkit-playsinline preload="metadata" poster="${acc.mainImage}" style="width:100%; height:100%; object-fit:cover;" onloadeddata="this.nextElementSibling.style.display='none'">
-                <source src="${acc.video}" type="video/mp4">
-            </video>
-            <div class="video-loading-overlay" id="loading-${acc.id}">
-                <div class="video-loading-spinner"></div>Loading...
-            </div>
+            <iframe src="${acc.video}" style="width:100%; height:100%; border:none;" allow="autoplay"></iframe>
         ` : `
             <img src="${acc.mainImage}" class="img-blur" onload="this.classList.remove('img-blur')" onerror="this.src='https://raw.githubusercontent.com/forviews1st-hub/ff-id-sale-store/main/images/bg.png'">
         `;
@@ -656,9 +651,7 @@
 
       if (videoUrl !== "") {
           galleryContainer.innerHTML = `
-            <video controls autoplay muted loop playsinline webkit-playsinline poster="${currentAccount.mainImage}" style="width:100%; height:100%; object-fit:contain;">
-                <source src="${videoUrl}" type="video/mp4">
-            </video>
+            <iframe src="${videoUrl}" style="width:100%; height:100%; border:none; border-radius:12px;" allow="autoplay" allowfullscreen></iframe>
           `;
       } else {
           galleryContainer.innerHTML = `<img src="${currentAccount.mainImage}" style="width:100%; height:100%; object-fit:contain;" onerror="this.src='https://raw.githubusercontent.com/forviews1st-hub/ff-id-sale-store/main/images/bg.png'">`;
