@@ -105,8 +105,8 @@
     
     .id-image-box { position: relative; width: 100%; aspect-ratio: 16/10; border-radius: 12px; overflow: hidden; background: #1A1A1A; display: flex; align-items: center; justify-content: center; border: 1px solid #E5E7EB; }
     
-    /* Video and Image cover styles for Grid Cards */
-    .id-image-box img, .id-image-box video, .id-image-box iframe { width: 100%; height: 100%; object-fit: cover; object-position: center; border: none; }
+    /* Grid me ab sirf image dikhegi */
+    .id-image-box img { width: 100%; height: 100%; object-fit: cover; object-position: right center; }
     
     .price-tag { position: absolute; bottom: 8px; right: 8px; background: var(--green-grad); color: #1A1A1A; font-size: 20px; font-weight: 900; padding: 6px 14px; border-radius: 8px; box-shadow: 0 4px 0 #076B00; border: 2px solid #FFF; z-index: 6; }
     .id-tags { position: absolute; top: 8px; left: 8px; display: flex; gap: 5px; flex-wrap: wrap; z-index: 6; }
@@ -124,11 +124,6 @@
     .live-viewers-badge .vcount { color: #FFFFFF; font-weight: 900; font-variant-numeric: tabular-nums; transition: transform 0.25s ease; }
     .live-viewers-badge .vcount.bump { transform: scale(1.18); }
     @keyframes liveDotBlink { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.85); } }
-
-    /* Video Loading State */
-    .video-loading-overlay { position: absolute; inset: 0; background: #1A1A1A; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 2; color: #FFC107; font-weight: 800; font-size: 14px; }
-    .video-loading-spinner { width: 30px; height: 30px; border: 3px solid rgba(255,193,7,0.3); border-top-color: #FFC107; border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 10px; }
-    @keyframes spin { to { transform: rotate(360deg); } }
 
     .reviews-section { margin-bottom: 36px; }
     .reviews-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 18px; flex-wrap: wrap; gap: 10px; }
@@ -165,10 +160,9 @@
     .modal-close { position: absolute; top: 12px; right: 12px; background: #FFC107; border: none; border-radius: 50%; width: 34px; height: 34px; font-size: 20px; cursor: pointer; color: #1A1A1A; z-index: 10; display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 0 #C77A00; font-weight: 800; }
     .modal-body { padding: 24px 20px; }
     
-    /* VIDEO CONTAINER */
+    /* Video Modal me Center aur 16:9 */
     .gallery-container { width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 12px; overflow: hidden; margin-bottom: 16px; position: relative; display:flex; align-items:center; justify-content:center; }
-    .gallery-container video { width: 100%; height: 100%; object-fit: contain; background: #000; outline: none; border-radius: 12px; }
-    .gallery-container iframe { width: 100%; height: 100%; border: none; border-radius: 12px; }
+    .gallery-container iframe { width: 100%; height: 100%; border: none; border-radius: 12px; pointer-events: auto; }
     .gallery-container img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
     
     .details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
@@ -601,10 +595,8 @@
         
         const viewerBase = viewerState[acc.id] ? viewerState[acc.id].current : 50;
 
-        // Grid me video ke liye iframe use kiya
-        const mediaHtml = acc.video ? `
-            <iframe src="${acc.video}" style="width:100%; height:100%; border:none; pointer-events:none;" allow="autoplay"></iframe>
-        ` : `
+        // Grid me sirf image dikhegi, video nahi (taaki confusion na ho)
+        const mediaHtml = `
             <img src="${acc.mainImage}" class="img-blur" onload="this.classList.remove('img-blur')" onerror="this.src='https://raw.githubusercontent.com/forviews1st-hub/ff-id-sale-store/main/images/bg.png'">
         `;
 
@@ -649,6 +641,7 @@
 
       let videoUrl = currentAccount.video ? currentAccount.video.trim() : "";
 
+      // Video ko iframe me 16:9 format me center kiya
       if (videoUrl !== "") {
           galleryContainer.innerHTML = `
             <iframe src="${videoUrl}" style="width:100%; height:100%; border:none; border-radius:12px;" allow="autoplay" allowfullscreen></iframe>
