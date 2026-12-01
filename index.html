@@ -99,14 +99,14 @@
     .grid-card:active { transform: translateY(4px); box-shadow: 0 4px 0 #C77A00, 0 6px 10px rgba(0,0,0,0.2); }
     
     .grid-card.sold { cursor: not-allowed; opacity: 0.8; }
-    .grid-card.sold .id-image-box img, .grid-card.sold .id-image-box video { filter: grayscale(100%) opacity(0.5); }
+    .grid-card.sold .id-image-box img, .grid-card.sold .id-image-box video, .grid-card.sold .id-image-box iframe { filter: grayscale(100%) opacity(0.5); }
     .sold-out-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center; z-index: 5; }
     .sold-out-text { background: #FF0000; color: #FFF; font-size: 20px; font-weight: 900; padding: 8px 20px; border-radius: 8px; border: 2px solid #FFF; transform: rotate(-15deg); letter-spacing: 2px; box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
     
     .id-image-box { position: relative; width: 100%; aspect-ratio: 16/10; border-radius: 12px; overflow: hidden; background: #1A1A1A; display: flex; align-items: center; justify-content: center; border: 1px solid #E5E7EB; }
     
     /* Video and Image cover styles for Grid Cards */
-    .id-image-box img, .id-image-box video { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .id-image-box img, .id-image-box video, .id-image-box iframe { width: 100%; height: 100%; object-fit: cover; object-position: center; border: none; }
     
     .price-tag { position: absolute; bottom: 8px; right: 8px; background: var(--green-grad); color: #1A1A1A; font-size: 20px; font-weight: 900; padding: 6px 14px; border-radius: 8px; box-shadow: 0 4px 0 #076B00; border: 2px solid #FFF; z-index: 6; }
     .id-tags { position: absolute; top: 8px; left: 8px; display: flex; gap: 5px; flex-wrap: wrap; z-index: 6; }
@@ -601,9 +601,9 @@
         
         const viewerBase = viewerState[acc.id] ? viewerState[acc.id].current : 50;
 
-        // Google Drive ke liye iframe tag
+        // Grid me video ke liye iframe use kiya
         const mediaHtml = acc.video ? `
-            <iframe src="${acc.video}" style="width:100%; height:100%; border:none;" allow="autoplay"></iframe>
+            <iframe src="${acc.video}" style="width:100%; height:100%; border:none; pointer-events:none;" allow="autoplay"></iframe>
         ` : `
             <img src="${acc.mainImage}" class="img-blur" onload="this.classList.remove('img-blur')" onerror="this.src='https://raw.githubusercontent.com/forviews1st-hub/ff-id-sale-store/main/images/bg.png'">
         `;
