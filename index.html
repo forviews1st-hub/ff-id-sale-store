@@ -103,17 +103,29 @@
     .sold-out-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center; z-index: 5; }
     .sold-out-text { background: #FF0000; color: #FFF; font-size: 20px; font-weight: 900; padding: 8px 20px; border-radius: 8px; border: 2px solid #FFF; transform: rotate(-15deg); letter-spacing: 2px; box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
     
-    .id-image-box { position: relative; width: 100%; aspect-ratio: 16/10; border-radius: 12px; overflow: hidden; background: #1A1A1A; display: flex; align-items: center; justify-content: center; border: 1px solid #E5E7EB; }
+    /* Updated id-image-box to 16/9 for video */
+    .id-image-box { position: relative; width: 100%; aspect-ratio: 16/9; border-radius: 12px; overflow: hidden; background: #1A1A1A; display: flex; align-items: center; justify-content: center; border: 1px solid #E5E7EB; }
     
     .id-image-box img { width: 100%; height: 100%; object-fit: cover; object-position: right center; }
     
-    .price-tag { position: absolute; bottom: 8px; right: 8px; background: var(--green-grad); color: #1A1A1A; font-size: 20px; font-weight: 900; padding: 6px 14px; border-radius: 8px; box-shadow: 0 4px 0 #076B00; border: 2px solid #FFF; z-index: 6; }
-    .id-tags { position: absolute; top: 8px; left: 8px; display: flex; gap: 5px; flex-wrap: wrap; z-index: 6; }
+    /* Video inside Card CSS */
+    .id-image-box iframe { 
+        width: 100%; 
+        height: 100%; 
+        border: none; 
+        position: absolute; 
+        top: 0; 
+        left: 0; 
+        pointer-events: auto; 
+    }
+    
+    .price-tag { position: absolute; bottom: 8px; right: 8px; background: var(--green-grad); color: #1A1A1A; font-size: 20px; font-weight: 900; padding: 6px 14px; border-radius: 8px; box-shadow: 0 4px 0 #076B00; border: 2px solid #FFF; z-index: 6; pointer-events: none; }
+    .id-tags { position: absolute; top: 8px; left: 8px; display: flex; gap: 5px; flex-wrap: wrap; z-index: 6; pointer-events: none; }
     .tag { background: rgba(0,0,0,0.7); backdrop-filter: blur(4px); color: #FFC107; font-size: 10px; font-weight: 800; padding: 4px 8px; border-radius: 6px; border: 1px solid #FFC107; text-transform: uppercase; }
     .id-info { display: flex; flex-direction: column; gap: 4px; }
     .id-title { font-size: 16px; font-weight: 800; color: #1A1A1A; line-height: 1.3; }
     .id-bind-status { font-size: 11px; color: #666; font-weight: 600; display: flex; gap: 10px; }
-    .view-btn { margin-top: 6px; width: 100%; background: var(--deep-yellow-grad); color: #1A1A1A; border: none; padding: 12px; border-radius: 10px; font-size: 14px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 0 #C77A00; transition: all 0.1s; }
+    .view-btn { margin-top: 6px; width: 100%; background: var(--deep-yellow-grad); color: #1A1A1A; border: none; padding: 12px; border-radius: 10px; font-size: 14px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 0 #C77A00; transition: all 0.1s; position: relative; z-index: 10; }
     .view-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #C77A00; }
     .view-btn:disabled { background: #CCC; box-shadow: 0 4px 0 #999; }
     
@@ -159,7 +171,7 @@
     .modal-close { position: absolute; top: 12px; right: 12px; background: #FFC107; border: none; border-radius: 50%; width: 34px; height: 34px; font-size: 20px; cursor: pointer; color: #1A1A1A; z-index: 10; display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 0 #C77A00; font-weight: 800; }
     .modal-body { padding: 24px 20px; }
     
-    /* ============ UPDATED VIDEO SECTION ============ */
+    /* ============ UPDATED VIDEO SECTION (Modal) ============ */
     .gallery-container { 
         width: 100%; 
         aspect-ratio: 16/9; 
@@ -271,7 +283,7 @@
 </head>
 <body>
 
-  <audio id="bgMusic" loop preload="auto" muted playsinline>
+  <audio id="bgMusic" loop preload="auto">
     <source src="https://raw.githubusercontent.com/forviews1st-hub/ff-id-sale-store/main/audio/bg-music.mp3" type="audio/mpeg">
   </audio>
 
@@ -628,6 +640,7 @@
       initViewerCounts();
     }
 
+    // ============ UPDATED renderGrid WITH CARD VIDEO ============
     function renderGrid() {
       const grid = document.getElementById('productGrid');
       grid.innerHTML = '';
@@ -643,9 +656,30 @@
         
         const viewerBase = viewerState[acc.id] ? viewerState[acc.id].current : 50;
 
-        const mediaHtml = `
-            <img src="${acc.mainImage}" class="img-blur" onload="this.classList.remove('img-blur')" onerror="this.src='https://raw.githubusercontent.com/forviews1st-hub/ff-id-sale-store/main/images/bg.png'">
-        `;
+        let mediaHtml = '';
+        // If video URL exists and not empty, try to embed YouTube iframe
+        if (acc.video && acc.video.trim() !== "") {
+            let videoUrl = acc.video.trim();
+            let videoId = '';
+            if (videoUrl.includes('youtu.be/')) {
+                videoId = videoUrl.split('youtu.be/')[1].split(/[?&]/)[0];
+            } else if (videoUrl.includes('v=')) {
+                videoId = videoUrl.split('v=')[1].split(/[?&]/)[0];
+            } else if (videoUrl.includes('/embed/')) {
+                videoId = videoUrl.split('/embed/')[1].split(/[?&]/)[0];
+            }
+
+            if (videoId) {
+                let embedUrl = `https://www.youtube.com/embed/${videoId}?modestbranding=1&rel=0&showinfo=0&controls=1&fs=1&playsinline=1`;
+                mediaHtml = `<iframe src="${embedUrl}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+            } else {
+                // Fallback to image if URL is not recognized
+                mediaHtml = `<img src="${acc.mainImage}" class="img-blur" onload="this.classList.remove('img-blur')" onerror="this.src='https://raw.githubusercontent.com/forviews1st-hub/ff-id-sale-store/main/images/bg.png'">`;
+            }
+        } else {
+            // No video, show image
+            mediaHtml = `<img src="${acc.mainImage}" class="img-blur" onload="this.classList.remove('img-blur')" onerror="this.src='https://raw.githubusercontent.com/forviews1st-hub/ff-id-sale-store/main/images/bg.png'">`;
+        }
 
         card.innerHTML = `
           <div class="id-image-box">
@@ -669,7 +703,7 @@
       });
     }
 
-    // ============ UPDATED openDetails FUNCTION WITH FACEBOOK IFRAME METHOD ============
+    // ============ UPDATED openDetails FUNCTION ============
     async function openDetails(id) {
       currentAccount = accountsData.find(a => a.id === id);
       if(!currentAccount) return;
@@ -690,50 +724,9 @@
       let videoUrl = currentAccount.video ? currentAccount.video.trim() : "";
 
       if (videoUrl !== "") {
-          // 1. FACEBOOK LINK CHECK (Iframe Plugin Method)
-          if (videoUrl.includes('facebook.com') || videoUrl.includes('fb.watch')) {
-              // URL se extra parameters hata dein (jaise ?app=fbl)
-              let cleanUrl = videoUrl.split('?')[0];
-              
-              // Agar Reel link hai, toh usko Watch link mein convert karein (Iframe ke liye best hai)
-              if (cleanUrl.includes('/reel/')) {
-                  let reelId = cleanUrl.split('/reel/')[1];
-                  if(reelId) {
-                      cleanUrl = `https://www.facebook.com/watch/?v=${reelId}`;
-                  }
-              }
-
-              // Facebook ka official plugin URL banayein
-              let pluginUrl = `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(cleanUrl)}&show_text=false&width=560`;
-              
-              galleryContainer.innerHTML = `
-                <iframe src="${pluginUrl}" 
-                        style="border:none; overflow:hidden; width:100%; height:100%; position:absolute; top:0; left:0;" 
-                        scrolling="no" 
-                        frameborder="0" 
-                        allowfullscreen="true" 
-                        allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share">
-                </iframe>
-                <button class="video-fullscreen-btn" onclick="goVideoFullscreen()">⛶ Fullscreen</button>
-              `;
-              return; 
-          }
-
-          // 2. Google Drive link
-          if (videoUrl.includes('drive.google.com')) {
-              const match = videoUrl.match(/\/d\/([a-zA-Z0-9_-]+)/);
-              if (match && match[1]) {
-                  let finalUrl = `https://drive.google.com/file/d/${match[1]}/preview`;
-                  galleryContainer.innerHTML = `
-                    <iframe src="${finalUrl}" allowfullscreen></iframe>
-                    <button class="video-fullscreen-btn" onclick="goVideoFullscreen()">⛶ Fullscreen</button>
-                  `;
-                  return;
-              }
-          }
-          
-          // 3. YouTube link
           let finalUrl = videoUrl;
+          
+          // 1. YouTube link
           if (finalUrl.includes('youtube.com') || finalUrl.includes('youtu.be')) {
               let videoId = '';
               if (finalUrl.includes('youtu.be/')) {
@@ -748,7 +741,7 @@
               }
           }
 
-          // 4. General Iframe (YouTube & Drive ke liye fallback)
+          // 2. General Iframe
           galleryContainer.innerHTML = `
             <iframe 
               src="${finalUrl}" 
@@ -961,19 +954,25 @@
     
     function checkMusic() {
       bgMusic.volume = 0.3;
-      bgMusic.muted = true;
-      bgMusic.play().catch(()=>{});
+      // Don't auto-play muted initially, let the button handle it
     }
-    document.body.addEventListener('click', () => {
-      if(!isPlaying) {
-        bgMusic.muted = false;
-        bgMusic.play().then(()=>{ isPlaying = true; musicBtn.classList.add('playing'); }).catch(()=>{});
-      }
-    }, { once: true });
 
+    // ============ UPDATED MUSIC BUTTON LOGIC ============
     musicBtn.onclick = () => {
-      if(isPlaying) { bgMusic.pause(); isPlaying = false; musicBtn.classList.remove('playing'); }
-      else { bgMusic.play(); isPlaying = true; musicBtn.classList.add('playing'); }
+        bgMusic.muted = false; // Always unmute on click
+        if (bgMusic.paused) {
+            bgMusic.play().then(() => {
+                isPlaying = true;
+                musicBtn.classList.add('playing');
+            }).catch((err) => {
+                console.log("Audio Play Error:", err);
+                showToast("Music file not found or blocked by browser!");
+            });
+        } else {
+            bgMusic.pause();
+            isPlaying = false;
+            musicBtn.classList.remove('playing');
+        }
     };
 
     const firstNames = ['Aarav', 'Vivaan', 'Aditya', 'Arjun', 'Rohan', 'Karan', 'Rahul', 'Amit', 'Vikram', 'Raj', 'Suraj', 'Priya', 'Sneha'];
