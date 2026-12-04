@@ -174,12 +174,18 @@
         justify-content: center; 
     }
     .gallery-container iframe, 
-    .gallery-container video { 
-        width: 100%; 
-        height: 100%; 
+    .gallery-container video,
+    .gallery-container .fb-post,
+    .gallery-container .fb-video { 
+        width: 100% !important; 
+        height: 100% !important; 
         border: none; 
         border-radius: 12px; 
         display: block;
+        position: absolute;
+        top: 0;
+        left: 0;
+        overflow: hidden;
     }
     .gallery-container img { 
         width: 100%; 
@@ -268,6 +274,10 @@
   </style>
 </head>
 <body>
+
+  <!-- Facebook SDK Integration -->
+  <div id="fb-root"></div>
+  <script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v18.0"></script>
 
   <audio id="bgMusic" loop preload="auto" muted playsinline>
     <source src="https://raw.githubusercontent.com/forviews1st-hub/ff-id-sale-store/main/audio/bg-music.mp3" type="audio/mpeg">
@@ -641,7 +651,6 @@
         
         const viewerBase = viewerState[acc.id] ? viewerState[acc.id].current : 50;
 
-        // Grid me sirf image dikhegi, video nahi (taaki confusion na ho)
         const mediaHtml = `
             <img src="${acc.mainImage}" class="img-blur" onload="this.classList.remove('img-blur')" onerror="this.src='https://raw.githubusercontent.com/forviews1st-hub/ff-id-sale-store/main/images/bg.png'">
         `;
@@ -668,7 +677,7 @@
       });
     }
 
-    // ============ UPDATED openDetails FUNCTION ============
+    // ============ UPDATED openDetails FUNCTION WITH FACEBOOK REELS SUPPORT ============
     async function openDetails(id) {
       currentAccount = accountsData.find(a => a.id === id);
       if(!currentAccount) return;
@@ -688,12 +697,28 @@
 
       let videoUrl = currentAccount.video ? currentAccount.video.trim() : "";
 
-      // ============= VIDEO HANDLING LOGIC =============
       if (videoUrl !== "") {
           let finalUrl = videoUrl;
-          let isYouTube = false;
           
-          // 1. Google Drive link ko iframe-compatible banayein
+          // 1. FACEBOOK LINK CHECK (Video, Reel, Watch sabke liye fb-post use hoga)
+          if (videoUrl.includes('facebook.com') || videoUrl.includes('fb.watch')) {
+              galleryContainer.innerHTML = `
+                <div class="fb-post" 
+                     data-href="${finalUrl}" 
+                     data-width="auto" 
+                     data-show-text="false">
+                </div>
+                <button class="video-fullscreen-btn" onclick="goVideoFullscreen()">⛶ Fullscreen</button>
+              `;
+              // Facebook SDK ko trigger karein taaki naya video render ho jaye
+              if (window.FB) {
+                  // Thoda delay dein taaki DOM update ho jaye
+                  setTimeout(() => { window.FB.XFBML.parse(galleryContainer); }, 100);
+              }
+              return; 
+          }
+
+          // 2. Google Drive link
           if (videoUrl.includes('drive.google.com')) {
               const match = videoUrl.match(/\/d\/([a-zA-Z0-9_-]+)/);
               if (match && match[1]) {
@@ -701,9 +726,8 @@
               }
           }
           
-          // 2. YouTube link ko embed + modestbranding + rel=0 banayein
+          // 3. YouTube link
           if (finalUrl.includes('youtube.com') || finalUrl.includes('youtu.be')) {
-              isYouTube = true;
               let videoId = '';
               if (finalUrl.includes('youtu.be/')) {
                   videoId = finalUrl.split('youtu.be/')[1].split(/[?&]/)[0];
@@ -717,7 +741,7 @@
               }
           }
 
-          // 3. Iframe inject karein (allowfullscreen ke saath)
+          // 4. General Iframe (YouTube & Drive ke liye fallback)
           galleryContainer.innerHTML = `
             <iframe 
               src="${finalUrl}" 
