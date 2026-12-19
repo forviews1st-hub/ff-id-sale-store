@@ -93,15 +93,15 @@
     @media (min-width: 600px) { .product-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 1000px) { .product-grid { grid-template-columns: repeat(3, 1fr); } }
     
-    /* ============ PREMIUM GAMING CARD DESIGN ============ */
+    /* ============ PREMIUM FREE FIRE ID CARD DESIGN (PLAN 1) ============ */
     .grid-card { 
-        background: linear-gradient(145deg, #1e1e24 0%, #0f0f11 100%); 
-        border-radius: 20px; 
-        padding: 12px; 
+        background: var(--deep-yellow-grad); 
+        border-radius: 26px; 
+        padding: 14px; 
         cursor: pointer; 
         transition: transform 0.2s, box-shadow 0.2s; 
-        box-shadow: 0 8px 0 #000, 0 0 15px rgba(57, 255, 20, 0.1), 0 12px 20px rgba(0,0,0,0.4); 
-        border: 1px solid rgba(57, 255, 20, 0.3); 
+        box-shadow: 0 8px 0 #C77A00, 0 14px 28px rgba(0,0,0,0.35); 
+        border: 2px solid rgba(255,255,255,0.6); 
         display: flex; 
         flex-direction: column; 
         gap: 10px; 
@@ -109,21 +109,26 @@
         overflow: hidden; 
     }
     .grid-card::before {
-        content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, #39FF14, transparent); opacity: 0.8;
+        content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; 
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.85), transparent); opacity: 0.9;
     }
     .grid-card:hover { 
         transform: translateY(-4px); 
-        box-shadow: 0 12px 0 #000, 0 0 25px rgba(57, 255, 20, 0.3), 0 15px 25px rgba(0,0,0,0.5); 
-        border-color: #39FF14;
+        box-shadow: 0 12px 0 #C77A00, 0 18px 32px rgba(0,0,0,0.45); 
+        border-color: #FFFFFF;
     }
-    .grid-card:active { transform: translateY(4px); box-shadow: 0 4px 0 #000; }
+    .grid-card:active { transform: translateY(4px); box-shadow: 0 4px 0 #C77A00; }
     
-    .grid-card.sold { cursor: not-allowed; opacity: 0.6; }
+    .grid-card.sold { cursor: not-allowed; opacity: 0.65; }
     .grid-card.sold .id-image-box img, .grid-card.sold .id-image-box video, .grid-card.sold .id-image-box iframe { filter: grayscale(100%) opacity(0.5); }
-    .sold-out-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.7); display: flex; align-items: center; justify-content: center; z-index: 5; }
+    .sold-out-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.7); display: flex; align-items: center; justify-content: center; z-index: 5; border-radius: 16px; }
     .sold-out-text { background: #FF0000; color: #FFF; font-size: 20px; font-weight: 900; padding: 8px 20px; border-radius: 8px; border: 2px solid #FFF; transform: rotate(-15deg); letter-spacing: 2px; box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
     
-    .id-image-box { position: relative; width: 100%; aspect-ratio: 16/9; border-radius: 12px; overflow: hidden; background: #000; display: flex; align-items: center; justify-content: center; border: 1px solid #333; }
+    .id-image-box { 
+        position: relative; width: 100%; aspect-ratio: 16/9; border-radius: 16px; 
+        overflow: hidden; background: #111; display: flex; align-items: center; justify-content: center; 
+        border: 3px solid #1A1A1A; box-shadow: inset 0 0 0 2px #FFC107, 0 4px 0 rgba(0,0,0,0.25); 
+    }
     
     .id-image-box img { width: 100%; height: 100%; object-fit: cover; object-position: right center; }
     
@@ -131,43 +136,60 @@
         width: 100%; height: 100%; border: none; position: absolute; top: 0; left: 0; pointer-events: auto; 
     }
     
-    /* Premium Price Tag */
+    /* Green Price Tag */
     .price-tag { 
         position: absolute; bottom: 8px; right: 8px; 
-        background: linear-gradient(135deg, #39FF14 0%, #00b300 100%); 
-        color: #000; font-size: 20px; font-weight: 900; 
-        padding: 6px 14px; border-radius: 8px; 
-        box-shadow: 0 4px 10px rgba(57, 255, 20, 0.5), inset 0 2px 2px rgba(255,255,255,0.5); 
-        border: 1px solid rgba(255,255,255,0.3); z-index: 6; pointer-events: none; 
+        background: var(--green-grad); 
+        color: #1A1A1A; font-size: 20px; font-weight: 900; 
+        padding: 6px 14px; border-radius: 12px; 
+        box-shadow: 0 4px 0 #076B00, 0 4px 10px rgba(0,0,0,0.3), inset 0 2px 2px rgba(255,255,255,0.5); 
+        border: 2px solid #FFFFFF; z-index: 6; pointer-events: none; 
     }
     
     /* Tags */
     .id-tags { position: absolute; top: 8px; left: 8px; display: flex; gap: 5px; flex-wrap: wrap; z-index: 6; pointer-events: none; }
-    .tag { background: rgba(0,0,0,0.8); backdrop-filter: blur(4px); color: #39FF14; font-size: 10px; font-weight: 800; padding: 4px 8px; border-radius: 6px; border: 1px solid #39FF14; text-transform: uppercase; box-shadow: 0 0 10px rgba(57, 255, 20, 0.3); }
+    .tag { 
+        background: #FFFDF5; color: #1A1A1A; font-size: 10px; font-weight: 900; 
+        padding: 4px 8px; border-radius: 6px; border: 1.5px solid #076B00; 
+        text-transform: uppercase; box-shadow: 0 2px 0 #076B00; 
+    }
     
-    /* Text area */
-    .id-info { display: flex; flex-direction: column; gap: 6px; }
-    .id-title { font-size: 16px; font-weight: 800; color: #FFFFFF; line-height: 1.3; text-shadow: 0 1px 2px rgba(0,0,0,0.5); }
-    .id-bind-status { font-size: 11px; color: #A0A0A0; font-weight: 500; display: flex; gap: 10px; }
+    /* Product Spec Panel */
+    .id-info { 
+        display: flex; flex-direction: column; gap: 6px; 
+        background: #FFFDF5; border-radius: 16px; padding: 10px 12px; 
+        border: 2px solid rgba(255,255,255,0.9); box-shadow: 0 4px 0 #E0A000; 
+    }
+    .id-info::before {
+        content: '🎮 FREE FIRE ACCOUNT';
+        font-size: 9.5px; font-weight: 900; color: #B45309; letter-spacing: 0.8px;
+    }
+    .id-title { font-size: 16px; font-weight: 800; color: #1A1A1A; line-height: 1.3; }
+    .id-bind-status { font-size: 11px; color: #5A4A2A; font-weight: 600; display: flex; gap: 10px; }
     
-    /* Premium View Button */
+    /* Green BUY Button */
     .view-btn { 
         margin-top: 6px; width: 100%; 
-        background: linear-gradient(180deg, #FFD700 0%, #FF8C00 100%); 
-        color: #000; border: none; padding: 12px; border-radius: 10px; 
+        background: var(--green-grad); 
+        color: #1A1A1A; border: 2px solid #FFFFFF; padding: 13px; border-radius: 14px; 
         font-size: 14px; font-weight: 900; cursor: pointer; 
-        box-shadow: 0 4px 0 #A36200, 0 4px 10px rgba(255, 215, 0, 0.3); 
+        box-shadow: 0 5px 0 #076B00, 0 6px 12px rgba(0,0,0,0.25); 
         transition: all 0.1s; position: relative; z-index: 10; 
         text-transform: uppercase; letter-spacing: 0.5px;
     }
-    .view-btn:hover { background: linear-gradient(180deg, #FFE44D 0%, #FF9D1A 100%); }
-    .view-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #A36200; }
-    .view-btn:disabled { background: #333; color: #777; box-shadow: 0 4px 0 #111; }
+    .view-btn:hover { filter: brightness(1.05); }
+    .view-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #076B00; }
+    .view-btn:disabled { background: #555; color: #AAA; border-color: #777; box-shadow: 0 4px 0 #222; }
     
-    .live-viewers-badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 100px; background: rgba(255, 0, 0, 0.15); border: 1px solid rgba(255, 0, 0, 0.4); font-size: 9.5px; font-weight: 700; letter-spacing: 0.2px; color: #FF5555; pointer-events: none; user-select: none; white-space: nowrap; }
+    .live-viewers-badge { 
+        display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 100px; 
+        background: #FFF0F0; border: 1px solid #FF0000; 
+        font-size: 9.5px; font-weight: 800; letter-spacing: 0.2px; color: #CC0000; 
+        pointer-events: none; user-select: none; white-space: nowrap; box-shadow: 0 2px 0 rgba(204,0,0,0.25);
+    }
     .live-viewers-badge .eye { font-size: 10px; line-height: 1; }
     .live-viewers-badge .live-pulse-dot { width: 5px; height: 5px; border-radius: 50%; background: #FF0000; animation: liveDotBlink 1.4s ease-in-out infinite; }
-    .live-viewers-badge .vcount { color: #FF5555; font-weight: 900; font-variant-numeric: tabular-nums; transition: transform 0.25s ease; }
+    .live-viewers-badge .vcount { color: #CC0000; font-weight: 900; font-variant-numeric: tabular-nums; transition: transform 0.25s ease; }
     .live-viewers-badge .vcount.bump { transform: scale(1.18); }
     @keyframes liveDotBlink { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.85); } }
 
@@ -277,7 +299,7 @@
 </head>
 <body>
 
-  <audio id="bgMusic" loop preload="auto">
+  <audio id="bgMusic" loop preload="auto" playsinline>
     <source src="https://raw.githubusercontent.com/forviews1st-hub/ff-id-sale-store/main/audio/bg-music.mp3" type="audio/mpeg">
   </audio>
 
@@ -293,7 +315,6 @@
         <button class="header-icon-btn music-btn" id="musicBtn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
         </button>
-        <!-- Profile button removed -->
       </div>
     </div>
   </header>
@@ -307,7 +328,7 @@
       </div>
       <div class="trusted-by-card">
         <div class="trusted-by-avatars" id="trustedByAvatars"></div>
-        <div class="trusted-by-text">+<span id="trustedByCount">1,450</span> buyers trust us</div>
+        <div class="trusted-by-text">+<span id="trustedByCount">420</span> buyers trust us</div>
       </div>
     </section>
 
@@ -315,8 +336,8 @@
       <h2>Why Trust Us?</h2>
       <p class="why-trust-sub">Thousands of gamers buy IDs here every day</p>
       <div class="trust-features">
-        <div class="trust-feature-card"><div class="tf-icon-wrap" id="tfIcon1"></div><div class="tf-label" id="whyTrustBuyers">1,250+</div><div class="tf-value">Happy Gamers</div></div>
-        <div class="trust-feature-card"><div class="tf-icon-wrap" id="tfIcon2"></div><div class="tf-label" id="heroSoldCount">0</div><div class="tf-value">IDs Sold</div></div>
+        <div class="trust-feature-card"><div class="tf-icon-wrap" id="tfIcon1"></div><div class="tf-label" id="whyTrustBuyers">420+</div><div class="tf-value">Happy Gamers</div></div>
+        <div class="trust-feature-card"><div class="tf-icon-wrap" id="tfIcon2"></div><div class="tf-label" id="heroSoldCount">380+</div><div class="tf-value">IDs Sold</div></div>
         <div class="trust-feature-card"><div class="tf-icon-wrap" id="tfIcon3"></div><div class="tf-label">100%</div><div class="tf-value">Verified Accounts</div></div>
         <div class="trust-feature-card"><div class="tf-icon-wrap" id="tfIcon4"></div><div class="tf-label">100%</div><div class="tf-value">Secure Payment</div></div>
       </div>
@@ -431,8 +452,6 @@
     <div class="confetti-container" id="confettiContainer"></div>
   </div>
 
-  <!-- PROFILE MODAL REMOVED -->
-
   <div class="modal-overlay" id="moreStatsOverlay">
     <div class="modal" style="max-width: 340px;">
       <button class="modal-close" onclick="closeModal('moreStatsOverlay')">&times;</button>
@@ -443,6 +462,56 @@
         <div style="height: 1px; background: #FDEEC8; margin: 16px 0;"></div>
         <div style="display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; color: #15803D; background: #DCFCE7; padding: 8px 16px; border-radius: 100px; margin-bottom: 12px;">🛡️ Trusted by Verified Buyers</div>
         <div style="font-size: 12px; color: #8B7D65; line-height: 1.6; max-width: 280px; margin: 0 auto;">Join thousands of satisfied customers who trust this seller.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEGAL MODAL -->
+  <div class="modal-overlay" id="legalOverlay">
+    <div class="modal" style="max-width: 420px;">
+      <button class="modal-close" onclick="closeModal('legalOverlay')">&times;</button>
+      <div class="modal-body">
+        <h2 id="legalTitle" style="font-size: 20px; font-weight: 900; margin-bottom: 12px;">Privacy Policy</h2>
+        <p id="legalContent" style="font-size: 13.5px; color: #4A4A4A; line-height: 1.7;"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- NETWORK ERROR MODAL -->
+  <div class="modal-overlay" id="networkErrorOverlay">
+    <div class="modal" style="max-width: 360px;">
+      <button class="modal-close" onclick="closeModal('networkErrorOverlay')">&times;</button>
+      <div class="modal-body" style="text-align:center;">
+        <div id="networkErrorIcon" style="font-size: 46px; margin-bottom: 10px;">📡</div>
+        <h2 id="networkErrorTitle" style="font-size: 19px; font-weight: 900; margin-bottom: 8px;">Connection Error</h2>
+        <p id="networkErrorMessage" style="font-size: 13px; color: #555; line-height: 1.5; margin-bottom: 12px;"></p>
+        <div style="display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:700; color:#555; background:#FFF6E0; padding:6px 12px; border-radius:100px;">
+          <span id="networkErrorDot" style="width:8px; height:8px; border-radius:50%; background:#F59E0B; display:inline-block;"></span>
+          <span id="networkErrorDetails">Slow network detected</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WRITE REVIEW MODAL -->
+  <div class="modal-overlay" id="writeReviewOverlay">
+    <div class="modal" style="max-width: 420px;">
+      <button class="modal-close" onclick="closeModal('writeReviewOverlay')">&times;</button>
+      <div class="modal-body">
+        <h2 style="font-size: 20px; font-weight: 900; margin-bottom: 14px;">Write a Review</h2>
+        <div class="field-group">
+          <label>Your Name</label>
+          <input type="text" id="reviewNameInput" placeholder="e.g. Rahul Sharma" maxlength="40">
+        </div>
+        <div class="field-group">
+          <label>City</label>
+          <input type="text" id="reviewCityInput" placeholder="e.g. Delhi" maxlength="30">
+        </div>
+        <div class="field-group">
+          <label>Review</label>
+          <textarea id="reviewTextInput" rows="3" placeholder="Share your experience..."></textarea>
+        </div>
+        <button class="action-btn" id="submitReviewBtn">Submit Review</button>
       </div>
     </div>
   </div>
@@ -478,9 +547,8 @@
     })();
 
     var REFERENCE_TIME = new Date('2026-06-01T00:00:00Z').getTime();
-    var GLOBAL_STREAM_REFERENCE_TIME = new Date('2026-01-01T00:00:00Z').getTime();
-    // Reduced from 40 to 4 to make it look realistic
-    var BASE_PURCHASES_PER_HOUR = 4;
+    var GLOBAL_STREAM_REFERENCE_TIME = Date.now() - (10 * 24 * 60 * 60 * 1000);
+    var BASE_PURCHASES_PER_HOUR = 3;
 
     function pseudoRandom(seed) { var x = Math.sin(seed) * 10000; return x - Math.floor(x); }
     function getHoursSinceReference() { return Math.max(0, Math.floor((Date.now() - REFERENCE_TIME) / 3600000)); }
@@ -505,14 +573,22 @@
       fetchDynamicAvatars();
       injectIcons();
       
-      initViewerCounts();
       renderHeroCounters();
       
       setInterval(updateCountdowns, 1000);
-      // Fluctuate viewers every 8 seconds instead of 5
       setInterval(fluctuateViewers, 8000); 
       setInterval(updateNotificationTimes, 30000);
     };
+
+    function getYoutubeVideoId(url) {
+      if (!url) return '';
+      var u = url.trim();
+      if (u.indexOf('YOUR_VIDEO_ID') !== -1) return '';
+      if (u.includes('youtu.be/')) return u.split('youtu.be/')[1].split(/[?&]/)[0];
+      if (u.includes('v=')) return u.split('v=')[1].split(/[?&]/)[0];
+      if (u.includes('/embed/')) return u.split('/embed/')[1].split(/[?&]/)[0];
+      return '';
+    }
 
     async function loadAccounts() {
       try {
@@ -523,19 +599,23 @@
         accountsData = rawData.map(acc => {
           const folderPath = acc.folder ? acc.folder + '/' : '';
           const mainImg = BASE_URL + folderPath + '1.jpg';
-          return { ...acc, mainImage: mainImg };
+          const ytId = getYoutubeVideoId(acc.video);
+          const thumbImg = ytId ? `https://img.youtube.com/vi/${ytId}/mqdefault.jpg` : mainImg;
+          return { ...acc, mainImage: mainImg, thumbImage: thumbImg };
         });
 
       } catch (e) {
         accountsData = fallbackData.map(acc => {
             const folderPath = acc.folder ? acc.folder + '/' : '';
             const mainImg = BASE_URL + folderPath + '1.jpg';
-            return { ...acc, mainImage: mainImg };
+            const ytId = getYoutubeVideoId(acc.video);
+            const thumbImg = ytId ? `https://img.youtube.com/vi/${ytId}/mqdefault.jpg` : mainImg;
+            return { ...acc, mainImage: mainImg, thumbImage: thumbImg };
         });
       }
       filteredData = [...accountsData];
-      renderGrid();
       initViewerCounts();
+      renderGrid();
     }
 
     function renderGrid() {
@@ -551,28 +631,15 @@
         const card = document.createElement('div');
         card.className = `grid-card ${isSold ? 'sold' : ''}`;
         
-        const viewerBase = viewerState[acc.id] ? viewerState[acc.id].current : 50;
+        const viewerBase = viewerState[acc.id] ? viewerState[acc.id].current : 30;
 
         let mediaHtml = '';
-        if (acc.video && acc.video.trim() !== "") {
-            let videoUrl = acc.video.trim();
-            let videoId = '';
-            if (videoUrl.includes('youtu.be/')) {
-                videoId = videoUrl.split('youtu.be/')[1].split(/[?&]/)[0];
-            } else if (videoUrl.includes('v=')) {
-                videoId = videoUrl.split('v=')[1].split(/[?&]/)[0];
-            } else if (videoUrl.includes('/embed/')) {
-                videoId = videoUrl.split('/embed/')[1].split(/[?&]/)[0];
-            }
-
-            if (videoId) {
-                let embedUrl = `https://www.youtube.com/embed/${videoId}?modestbranding=1&rel=0&showinfo=0&controls=1&fs=1&playsinline=1`;
-                mediaHtml = `<iframe src="${embedUrl}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
-            } else {
-                mediaHtml = `<img src="${acc.mainImage}" class="img-blur" onload="this.classList.remove('img-blur')" onerror="this.src='https://raw.githubusercontent.com/forviews1st-hub/ff-id-sale-store/main/images/bg.png'">`;
-            }
+        const ytId = getYoutubeVideoId(acc.video);
+        if (ytId) {
+            let embedUrl = `https://www.youtube.com/embed/${ytId}?modestbranding=1&rel=0&showinfo=0&controls=1&fs=1&playsinline=1`;
+            mediaHtml = `<iframe src="${embedUrl}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
         } else {
-            mediaHtml = `<img src="${acc.mainImage}" class="img-blur" onload="this.classList.remove('img-blur')" onerror="this.src='https://raw.githubusercontent.com/forviews1st-hub/ff-id-sale-store/main/images/bg.png'">`;
+            mediaHtml = `<img src="${acc.mainImage}" class="img-blur" onload="this.classList.remove('img-blur')" onerror="this.onerror=null;this.src='${DEFAULT_THUMB_FALLBACK}'">`;
         }
 
         card.innerHTML = `
@@ -615,29 +682,16 @@
       document.body.classList.add('modal-open');
 
       let videoUrl = currentAccount.video ? currentAccount.video.trim() : "";
+      const ytId = getYoutubeVideoId(videoUrl);
 
-      if (videoUrl !== "") {
-          let finalUrl = videoUrl;
-          if (finalUrl.includes('youtube.com') || finalUrl.includes('youtu.be')) {
-              let videoId = '';
-              if (finalUrl.includes('youtu.be/')) {
-                  videoId = finalUrl.split('youtu.be/')[1].split(/[?&]/)[0];
-              } else if (finalUrl.includes('v=')) {
-                  videoId = finalUrl.split('v=')[1].split(/[?&]/)[0];
-              } else if (finalUrl.includes('/embed/')) {
-                  videoId = finalUrl.split('/embed/')[1].split(/[?&]/)[0];
-              }
-              if (videoId) {
-                  finalUrl = `https://www.youtube.com/embed/${videoId}?modestbranding=1&rel=0&showinfo=0&controls=1&fs=1`;
-              }
-          }
-
+      if (ytId) {
+          let finalUrl = `https://www.youtube.com/embed/${ytId}?modestbranding=1&rel=0&showinfo=0&controls=1&fs=1`;
           galleryContainer.innerHTML = `
             <iframe src="${finalUrl}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="no-referrer-when-downgrade" loading="lazy"></iframe>
             <button class="video-fullscreen-btn" onclick="goVideoFullscreen()">⛶ Fullscreen</button>
           `;
       } else {
-          galleryContainer.innerHTML = `<img src="${currentAccount.mainImage}" style="width:100%; height:100%; object-fit:contain;" onerror="this.src='https://raw.githubusercontent.com/forviews1st-hub/ff-id-sale-store/main/images/bg.png'">`;
+          galleryContainer.innerHTML = `<img src="${currentAccount.mainImage}" style="width:100%; height:100%; object-fit:contain;" onerror="this.onerror=null;this.src='${DEFAULT_THUMB_FALLBACK}'">`;
       }
     }
 
@@ -721,7 +775,7 @@
     };
 
     document.getElementById('contactSellerBtn').onclick = () => {
-      const sellerPhone = "917808465636"; // APNA WHATSAPP NUMBER YAHAN DALE
+      const sellerPhone = "917808465636";
       const msg = `Hi, I just purchased ${currentOrder.title}. My Txn ID is ${currentOrder.txn}. Please handover the ID.`;
       window.open(`https://wa.me/${sellerPhone}?text=${encodeURIComponent(msg)}`, '_blank');
     };
@@ -737,7 +791,7 @@
                 isPlaying = true;
                 musicBtn.classList.add('playing');
             }).catch((err) => {
-                showToast("Music file not found or blocked by browser!");
+                showToast("Music load nahi hua ya browser ne block kiya!");
             });
         } else {
             bgMusic.pause();
@@ -749,7 +803,8 @@
     const firstNames = ['Aarav', 'Vivaan', 'Aditya', 'Arjun', 'Rohan', 'Karan', 'Rahul', 'Amit', 'Vikram', 'Raj', 'Suraj', 'Priya', 'Sneha'];
     const cities = ['Delhi', 'Mumbai', 'Bangalore', 'Pune', 'Hyderabad', 'Jaipur', 'Chennai'];
     let dynamicAvatars = [];
-    const avatarFallback = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='50' height='50'><rect width='50' height='50' fill='%23FFC107'/><text x='50%' y='50%' font-size='20' text-anchor='middle' dy='.3em'>👤</text></svg>";
+    const avatarFallback = "data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2250%22 height=%2250%22><rect width=%2250%22 height=%2250%22 fill=%22%23FFC107%22/><text x=%2250%25%22 y=%2250%25%22 font-size=%2220%22 text-anchor=%22middle%22 dy=%22.3em%22>👤</text></svg>";
+    const DEFAULT_THUMB_FALLBACK = "https://raw.githubusercontent.com/forviews1st-hub/ff-id-sale-store/main/images/bg.png";
 
     function fetchDynamicAvatars() {
       let cachedAvatars = localStorage.getItem('ff_avatars_cache');
@@ -783,14 +838,14 @@
       if(dynamicAvatars.length === 0) return;
       for(let i=0; i<3; i++) {
         let av = dynamicAvatars[Math.floor(Math.random() * dynamicAvatars.length)];
-        el.innerHTML += `<div class="trusted-by-avatar"><img src="${av}" onerror="this.src='${avatarFallback}'"></div>`;
+        el.innerHTML += `<div class="trusted-by-avatar"><img src="${av}" onerror="this.onerror=null;this.src='${avatarFallback}'"></div>`;
       }
     }
 
     let viewerState = {};
     function initViewerCounts() {
+      viewerState = {};
       accountsData.forEach(d => {
-        // Make viewer base look more organic (20 to 150)
         var base = Math.floor(Math.random() * 130) + 20;
         viewerState[d.id] = { base: base, current: base };
       });
@@ -800,11 +855,9 @@
       accountsData.forEach(d => {
         let s = viewerState[d.id];
         if(!s) return;
-        // Smoother fluctuation: -1, 0, or +1
         let delta = Math.floor(Math.random() * 3) - 1;
         s.current += delta;
         
-        // Keep it within 20% of the base
         let min = Math.max(10, Math.floor(s.base * 0.8));
         let max = Math.ceil(s.base * 1.2);
         
@@ -814,7 +867,6 @@
         let badge = document.querySelector(`.live-viewers-badge[data-design-id="${d.id}"] .vcount`);
         if(badge) { 
             badge.textContent = s.current; 
-            // Only bump 30% of the time so it doesn't look robotic
             if(Math.random() > 0.7) {
                 badge.classList.add('bump');
                 setTimeout(() => badge.classList.remove('bump'), 260);
@@ -857,7 +909,7 @@
       return base + Math.floor(minutesPassed * ratePerMinute);
     }
     function getReviewsCount() {
-      var base = 786; var hours = getHoursSinceReference(); var total = 0; // Reduced from 7865 to 786 to look realistic
+      var base = 786; var hours = getHoursSinceReference(); var total = 0;
       for (var h = 0; h < hours; h++) { var r = pseudoRandom(5555 + h * 9773); if (r < 1.5 / 24) total += 1; }
       var userCount = reviewsData.filter(function(r) { return r.isUserSubmitted; }).length;
       return base + total + userCount;
@@ -908,7 +960,7 @@
 
         card.innerHTML = `
           <div class="review-header">
-            <div class="review-avatar"><img src="${r.av}" class="img-blur" onload="this.classList.remove('img-blur')" onerror="this.src='${avatarFallback}'"></div>
+            <div class="review-avatar"><img src="${r.av}" class="img-blur" onload="this.classList.remove('img-blur')" onerror="this.onerror=null;this.src='${avatarFallback}'"></div>
             <div class="review-info">${nameHtml}<div class="review-meta">${ICONS.pin} ${r.city} · ${ICONS.clock} ${r.time || 'Just now'}</div></div>
           </div>
           <div class="review-purchased">${ICONS.diamond} Bought <strong>${r.acc || 'ID'}</strong></div>
@@ -1018,9 +1070,9 @@
       var timeStr = formatTimeAgo(timestamp); 
       var cityText = buyer.city ? ('from ' + buyer.city) : ''; 
       var priceShown = acc.price;
-      var imgSrc = acc.mainImage || avatarFallback; 
+      var imgSrc = acc.thumbImage || acc.mainImage || DEFAULT_THUMB_FALLBACK; 
       
-      var avatarHTML = `<div class="pulse-avatar"><img class="img-blur" src="${buyer.avatar || avatarFallback}" alt="${buyer.name}" onerror="this.src='${avatarFallback}'"></div>`;
+      var avatarHTML = `<div class="pulse-avatar"><img class="img-blur" src="${buyer.avatar || avatarFallback}" alt="${buyer.name}" onerror="this.onerror=null;this.src='${avatarFallback}'"></div>`;
       
       return `<div class="pulse-item" data-timestamp="${timestamp}">` + 
         avatarHTML + 
@@ -1029,7 +1081,7 @@
           `<div class="pulse-action-row">Purchased <span class="card-name">${acc.title}</span></div>` + 
           `<div class="pulse-meta-row"><span class="pulse-price">₹${priceShown}</span> <span class="dot">•</span> <span class="pulse-time-text">${timeStr}</span></div>` + 
         `</div>` + 
-        `<div class="pulse-card-thumb"><img class="img-blur" src="${imgSrc}" alt="" onerror="this.src='${avatarFallback}'"></div>` + 
+        `<div class="pulse-card-thumb"><img class="img-blur" src="${imgSrc}" alt="" onerror="this.onerror=null;this.src='${DEFAULT_THUMB_FALLBACK}'"></div>` + 
       `</div>`;
     }
 
@@ -1058,7 +1110,6 @@
 
     function startLiveFeed() {
       populateInitialPulse();
-      // Tick every 30 seconds instead of 5 to make it look slower and realistic
       setInterval(purchaseTick, 30000); 
     }
 
@@ -1117,12 +1168,13 @@
       const cont = document.getElementById('liveNotifContainer');
       const notif = document.createElement('div');
       notif.className = 'live-notif';
+      const thumbSrc = acc.thumbImage || acc.mainImage || DEFAULT_THUMB_FALLBACK;
       notif.innerHTML = `
         <div class="notif-card-badge">🛒 ID SALE <button class="notif-close-btn" onclick="this.closest('.live-notif').remove()">×</button></div>
         <div class="notif-row">
-          <div class="notif-avatar"><img src="${buyer.avatar || avatarFallback}" onerror="this.src='${avatarFallback}'"></div>
+          <div class="notif-avatar"><img src="${buyer.avatar || avatarFallback}" onerror="this.onerror=null;this.src='${avatarFallback}'"></div>
           <div class="notif-content"><strong>${buyer.name || 'You'}</strong> just bought <br><span style="color:#FF0000; font-weight:700;">${acc.title}</span><div style="font-size:11px; color:#0CFF00; font-weight:800; margin-top:2px; text-shadow:0 1px 0 #000;">for ₹${acc.price}</div></div>
-          <div class="notif-id-thumb"><img src="${acc.mainImage}" onerror="this.src='${avatarFallback}'"></div>
+          <div class="notif-id-thumb"><img src="${thumbSrc}" onerror="this.onerror=null;this.src='${DEFAULT_THUMB_FALLBACK}'"></div>
         </div>
       `;
       cont.appendChild(notif);
@@ -1151,16 +1203,15 @@
     function renderHeroCounters() {
       var totalPurchases = getTotalPurchases();
       
-      // Starting bases made realistic (e.g., 1250 sold)
-      var sold = 1250 + totalPurchases;
-      var buyers = 1450 + Math.floor(totalPurchases * 0.8);
+      var sold = 380 + totalPurchases;
+      var buyers = 420 + Math.floor(totalPurchases * 0.8);
 
       var soldEl = document.getElementById('heroSoldCount');
       if (soldEl) {
           if (isFirstRender) {
               soldEl.textContent = sold.toLocaleString('en-IN') + '+';
           } else {
-              var currentSold = parseInt(soldEl.textContent.replace(/[^0-9]/g, '')) || 1250;
+              var currentSold = parseInt(soldEl.textContent.replace(/[^0-9]/g, '')) || 380;
               if (currentSold !== sold) {
                   animateValue(soldEl, currentSold, sold, 1200);
               }
@@ -1172,7 +1223,7 @@
           if (isFirstRender) {
               buyersEl.textContent = buyers.toLocaleString('en-IN') + '+';
           } else {
-              var currentBuyers = parseInt(buyersEl.textContent.replace(/[^0-9]/g, '')) || 1450;
+              var currentBuyers = parseInt(buyersEl.textContent.replace(/[^0-9]/g, '')) || 420;
               if (currentBuyers !== buyers) {
                   animateValue(buyersEl, currentBuyers, buyers, 1200);
               }
@@ -1184,7 +1235,7 @@
           if (isFirstRender) {
               tbEl.textContent = buyers.toLocaleString('en-IN');
           } else {
-              var currentTb = parseInt(tbEl.textContent.replace(/[^0-9]/g, '')) || 1450;
+              var currentTb = parseInt(tbEl.textContent.replace(/[^0-9]/g, '')) || 420;
               if (currentTb !== buyers) {
                   tbEl.textContent = buyers.toLocaleString('en-IN');
               }
@@ -1300,6 +1351,39 @@
       var writeReviewBtn = document.getElementById('writeReviewBtn'); if (writeReviewBtn) writeReviewBtn.innerHTML = '✏️ Write a Review';
       var regenerateQrBtn = document.getElementById('regenerateQrBtn'); if (regenerateQrBtn) regenerateQrBtn.innerHTML = '🔄 Generate New QR';
     }
+
+    document.getElementById('writeReviewBtn').addEventListener('click', function() {
+      document.getElementById('reviewNameInput').value = '';
+      document.getElementById('reviewCityInput').value = '';
+      document.getElementById('reviewTextInput').value = '';
+      document.getElementById('writeReviewOverlay').style.display = 'flex';
+      document.body.classList.add('modal-open');
+    });
+
+    document.getElementById('submitReviewBtn').addEventListener('click', function() {
+      var name = document.getElementById('reviewNameInput').value.trim();
+      var city = document.getElementById('reviewCityInput').value.trim() || 'India';
+      var text = document.getElementById('reviewTextInput').value.trim();
+      if (name.length < 2) { showAlert('Name Required', 'Please enter your name.', '✏️'); return; }
+      if (text.length < 5) { showAlert('Review Too Short', 'Please write a short review.', '✏️'); return; }
+      var newRev = {
+        name: name,
+        city: city,
+        text: text,
+        acc: 'Free Fire ID',
+        av: avatarFallback,
+        helpful: 1,
+        more: 0,
+        time: 'Just now',
+        submittedAt: Date.now(),
+        isUserSubmitted: true
+      };
+      saveUserReview(newRev);
+      reviewsData.unshift(newRev);
+      closeModal('writeReviewOverlay');
+      renderReviews();
+      showToast('Review submitted successfully!');
+    });
 
     function initCountdowns() { }
     function updateCountdowns() { }
