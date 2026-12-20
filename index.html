@@ -97,11 +97,11 @@
     .grid-card { 
         background: var(--deep-yellow-grad); 
         border-radius: 26px; 
-        padding: 14px; 
+        padding: 12px; 
         cursor: pointer; 
         transition: transform 0.2s, box-shadow 0.2s; 
         box-shadow: 0 8px 0 #C77A00, 0 14px 28px rgba(0,0,0,0.35); 
-        border: 2px solid rgba(255,255,255,0.6); 
+        border: 2px solid rgba(255,255,255,0.65); 
         display: flex; 
         flex-direction: column; 
         gap: 10px; 
@@ -121,55 +121,67 @@
     
     .grid-card.sold { cursor: not-allowed; opacity: 0.65; }
     .grid-card.sold .id-image-box img, .grid-card.sold .id-image-box video, .grid-card.sold .id-image-box iframe { filter: grayscale(100%) opacity(0.5); }
-    .sold-out-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.7); display: flex; align-items: center; justify-content: center; z-index: 5; border-radius: 16px; }
+    .sold-out-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.7); display: flex; align-items: center; justify-content: center; z-index: 5; border-radius: 12px; }
     .sold-out-text { background: #FF0000; color: #FFF; font-size: 20px; font-weight: 900; padding: 8px 20px; border-radius: 8px; border: 2px solid #FFF; transform: rotate(-15deg); letter-spacing: 2px; box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
     
+    /* Clean Video/Image Box - No Overlay */
     .id-image-box { 
-        position: relative; width: 100%; aspect-ratio: 16/9; border-radius: 16px; 
-        overflow: hidden; background: #111; display: flex; align-items: center; justify-content: center; 
-        border: 3px solid #1A1A1A; box-shadow: inset 0 0 0 2px #FFC107, 0 4px 0 rgba(0,0,0,0.25); 
+        position: relative; width: 100%; aspect-ratio: 16/9; border-radius: 14px; 
+        overflow: hidden; background: #000; display: flex; align-items: center; justify-content: center; 
+        border: 3px solid #1A1A1A; box-shadow: 0 4px 0 rgba(0,0,0,0.25); 
     }
-    
     .id-image-box img { width: 100%; height: 100%; object-fit: cover; object-position: right center; }
-    
     .id-image-box iframe { 
         width: 100%; height: 100%; border: none; position: absolute; top: 0; left: 0; pointer-events: auto; 
     }
     
-    /* Green Price Tag */
-    .price-tag { 
-        position: absolute; bottom: 8px; right: 8px; 
-        background: var(--green-grad); 
-        color: #1A1A1A; font-size: 20px; font-weight: 900; 
-        padding: 6px 14px; border-radius: 12px; 
-        box-shadow: 0 4px 0 #076B00, 0 4px 10px rgba(0,0,0,0.3), inset 0 2px 2px rgba(255,255,255,0.5); 
-        border: 2px solid #FFFFFF; z-index: 6; pointer-events: none; 
-    }
-    
-    /* Tags */
-    .id-tags { position: absolute; top: 8px; left: 8px; display: flex; gap: 5px; flex-wrap: wrap; z-index: 6; pointer-events: none; }
-    .tag { 
-        background: #FFFDF5; color: #1A1A1A; font-size: 10px; font-weight: 900; 
-        padding: 4px 8px; border-radius: 6px; border: 1.5px solid #076B00; 
-        text-transform: uppercase; box-shadow: 0 2px 0 #076B00; 
-    }
-    
-    /* Product Spec Panel */
+    /* Product Info / Purchase Panel */
     .id-info { 
-        display: flex; flex-direction: column; gap: 6px; 
-        background: #FFFDF5; border-radius: 16px; padding: 10px 12px; 
-        border: 2px solid rgba(255,255,255,0.9); box-shadow: 0 4px 0 #E0A000; 
+        display: flex; flex-direction: column; gap: 8px; 
+        background: #FFFDF5; border-radius: 16px; padding: 12px; 
+        border: 2px solid #FFFFFF; box-shadow: 0 4px 0 #E0A000; 
     }
-    .id-info::before {
-        content: '🎮 FREE FIRE ACCOUNT';
-        font-size: 9.5px; font-weight: 900; color: #B45309; letter-spacing: 0.8px;
+    .id-info-top {
+        display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+        border-bottom: 1px dashed #FFE082; padding-bottom: 6px;
     }
-    .id-title { font-size: 16px; font-weight: 800; color: #1A1A1A; line-height: 1.3; }
-    .id-bind-status { font-size: 11px; color: #5A4A2A; font-weight: 600; display: flex; gap: 10px; }
+    .id-type-label {
+        font-size: 9.5px; font-weight: 900; color: #B45309; letter-spacing: 0.6px;
+    }
+    .id-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+    .tag { 
+        background: #1A1A1A; color: #39FF14; font-size: 9px; font-weight: 900; 
+        padding: 3px 7px; border-radius: 6px; border: 1.5px solid #076B00; 
+        text-transform: uppercase; 
+    }
+    
+    .id-title-row {
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .id-title { font-size: 16px; font-weight: 800; color: #1A1A1A; line-height: 1.3; flex: 1; }
+    
+    /* Green Price Tag (Below Video) */
+    .price-tag { 
+        position: static; flex-shrink: 0;
+        background: var(--green-grad); 
+        color: #1A1A1A; font-size: 18px; font-weight: 900; 
+        padding: 5px 12px; border-radius: 10px; 
+        box-shadow: 0 3px 0 #076B00, inset 0 2px 2px rgba(255,255,255,0.5); 
+        border: 2px solid #FFFFFF; pointer-events: none; 
+    }
+    
+    .id-bind-status { display: flex; gap: 8px; flex-wrap: wrap; }
+    .bind-pill {
+        font-size: 10.5px; font-weight: 700; color: #5A4A2A; background: #FFF3D6;
+        padding: 4px 8px; border-radius: 8px; border: 1px solid #FFD66B;
+    }
+    
+    .id-buy-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .id-price-note { font-size: 10px; font-weight: 800; color: #076B00; text-transform: uppercase; letter-spacing: 0.4px; }
     
     /* Green BUY Button */
     .view-btn { 
-        margin-top: 6px; width: 100%; 
+        margin-top: 2px; width: 100%; 
         background: var(--green-grad); 
         color: #1A1A1A; border: 2px solid #FFFFFF; padding: 13px; border-radius: 14px; 
         font-size: 14px; font-weight: 900; cursor: pointer; 
@@ -645,18 +657,31 @@
         card.innerHTML = `
           <div class="id-image-box">
             ${mediaHtml}
-            <div class="id-tags">${tagsHtml}</div>
-            <div class="price-tag">₹${acc.price}</div>
             ${isSold ? '<div class="sold-out-overlay"><div class="sold-out-text">SOLD OUT</div></div>' : ''}
           </div>
           <div class="id-info">
-            <div class="id-title">${acc.title}</div>
-            <div class="id-bind-status"><span>📧 Email: ${acc.emailBind}</span><span>📱 FB: ${acc.fbBind}</span></div>
-            <div class="card-bottom-row" style="margin-top: 4px;">
-              <div class="live-viewers-badge" data-design-id="${acc.id}"><span class="live-pulse-dot"></span><span class="eye">${ICONS.eyeWhite}</span><span class="vcount">${viewerBase}</span></div>
+            <div class="id-info-top">
+              <span class="id-type-label">🎮 FREE FIRE ID ACCOUNT</span>
+              <div class="id-tags">${tagsHtml}</div>
+            </div>
+            <div class="id-title-row">
+              <div class="id-title">${acc.title}</div>
+              <div class="price-tag">₹${acc.price}</div>
+            </div>
+            <div class="id-bind-status">
+              <span class="bind-pill">📧 Email: ${acc.emailBind}</span>
+              <span class="bind-pill">📱 FB: ${acc.fbBind}</span>
+            </div>
+            <div class="id-buy-row">
+              <div class="live-viewers-badge" data-design-id="${acc.id}">
+                <span class="live-pulse-dot"></span>
+                <span class="eye">${ICONS.eyeWhite}</span>
+                <span class="vcount">${viewerBase}</span>
+              </div>
+              <span class="id-price-note">⚡ Instant Handover</span>
             </div>
             <button class="view-btn" onclick="${isSold ? '' : `openDetails('${acc.id}')`}" ${isSold ? 'disabled' : ''}>
-              ${isSold ? 'Sold Out' : 'View Details & Buy'}
+              ${isSold ? 'SOLD OUT' : '🛒 BUY THIS ID • VIEW DETAILS'}
             </button>
           </div>
         `;
