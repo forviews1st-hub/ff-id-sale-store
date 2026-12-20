@@ -134,6 +134,8 @@
     .id-image-box iframe { 
         width: 100%; height: 100%; border: none; position: absolute; top: 0; left: 0; pointer-events: auto; 
     }
+    .yt-player-wrap { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .yt-player-wrap iframe { width: 100% !important; height: 100% !important; border: none; display: block; }
     
     /* Product Info / Purchase Panel */
     .id-info { 
@@ -176,7 +178,7 @@
         padding: 4px 8px; border-radius: 8px; border: 1px solid #FFD66B;
     }
     
-    .id-buy-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .id-buy-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .id-price-note { font-size: 10px; font-weight: 800; color: #076B00; text-transform: uppercase; letter-spacing: 0.4px; }
     
     /* Green BUY Button */
@@ -203,6 +205,7 @@
     .live-viewers-badge .live-pulse-dot { width: 5px; height: 5px; border-radius: 50%; background: #FF0000; animation: liveDotBlink 1.4s ease-in-out infinite; }
     .live-viewers-badge .vcount { color: #CC0000; font-weight: 900; font-variant-numeric: tabular-nums; transition: transform 0.25s ease; }
     .live-viewers-badge .vcount.bump { transform: scale(1.18); }
+    .live-viewers-badge .vlabel { font-size: 8.5px; font-weight: 900; color: #CC0000; text-transform: uppercase; letter-spacing: 0.3px; }
     @keyframes liveDotBlink { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.85); } }
 
     .reviews-section { margin-bottom: 36px; }
@@ -253,10 +256,35 @@
     }
     .video-fullscreen-btn:hover { background: #FFC107; color: #1A1A1A; border-color: #FFC107; }
     
+    /* Fullscreen fix */
+    .gallery-container:fullscreen, .gallery-container:-webkit-full-screen {
+        width: 100vw !important; height: 100vh !important; aspect-ratio: auto !important;
+        border-radius: 0 !important; background: #000 !important; margin: 0 !important; padding: 0 !important;
+    }
+    .gallery-container:fullscreen .yt-player-wrap,
+    .gallery-container:fullscreen iframe,
+    .gallery-container:-webkit-full-screen .yt-player-wrap,
+    .gallery-container:-webkit-full-screen iframe {
+        width: 100vw !important; height: 100vh !important;
+    }
+    
+    /* Colorful Details Grid in Modal */
     .details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
-    .detail-box { background: #FFF; padding: 10px; border-radius: 10px; border: 1px solid #FFE082; box-shadow: 0 2px 0 #E0A000; }
-    .detail-label { font-size: 10px; color: #8B5A00; font-weight: 800; text-transform: uppercase; }
-    .detail-value { font-size: 14px; font-weight: 800; color: #1A1A1A; }
+    .detail-box { padding: 10px 12px; border-radius: 14px; border: 2px solid; box-shadow: 0 3px 0 rgba(0,0,0,0.12); position: relative; }
+    .detail-label { font-size: 10px; font-weight: 900; text-transform: uppercase; margin-bottom: 3px; display: flex; align-items: center; gap: 4px; }
+    .detail-value { font-size: 15px; font-weight: 900; color: #111827; }
+    .detail-box.box-level { background: linear-gradient(135deg, #E0F2FE 0%, #7DD3FC 100%); border-color: #0284C7; }
+    .detail-box.box-level .detail-label { color: #075985; }
+    .detail-box.box-rank { background: linear-gradient(135deg, #FEF3C7 0%, #FCD34D 100%); border-color: #D97706; }
+    .detail-box.box-rank .detail-label { color: #92400E; }
+    .detail-box.box-email { background: linear-gradient(135deg, #D1FAE5 0%, #6EE7B7 100%); border-color: #059669; }
+    .detail-box.box-email .detail-label { color: #065F46; }
+    .detail-box.box-fb { background: linear-gradient(135deg, #DBEAFE 0%, #93C5FD 100%); border-color: #2563EB; }
+    .detail-box.box-fb .detail-label { color: #1E40AF; }
+    .detail-box.box-evo { background: linear-gradient(135deg, #FCE7F3 0%, #F9A8D4 100%); border-color: #DB2777; }
+    .detail-box.box-evo .detail-label { color: #9D174D; }
+    .detail-box.box-bundles { background: linear-gradient(135deg, #F3E8FF 0%, #D8B4FE 100%); border-color: #9333EA; }
+    .detail-box.box-bundles .detail-label { color: #6B21A8; }
     
     .field-group { margin-bottom: 15px; }
     .field-group label { display: block; font-size: 12px; font-weight: 800; color: #8B5A00; margin-bottom: 6px; text-transform: uppercase; }
@@ -270,6 +298,23 @@
     .qr-box img { width: 200px; border-radius: 12px; border: 3px solid #FFC107; padding: 6px; background: #FFF; }
     .qr-timer { font-size: 12px; font-weight: 800; color: #FF0000; margin-bottom: 5px; }
     .regenerate-qr-btn { background: #FF0000; color: #FFF; border: none; padding: 8px 16px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; margin-bottom: 10px; display: none; box-shadow: 0 2px 0 #800000; }
+    
+    /* Compact Payment Modal */
+    #paymentOverlay .modal { max-width: 330px !important; border-radius: 20px; }
+    #paymentOverlay .modal-body { padding: 16px 14px 18px !important; }
+    #paymentOverlay .modal-close { width: 28px; height: 28px; font-size: 17px; top: 8px; right: 8px; }
+    #paymentOverlay h2 { font-size: 17px !important; margin-bottom: 8px !important; }
+    #paymentOverlay .payment-amount-box { padding: 8px 10px !important; margin-bottom: 8px !important; border-radius: 12px !important; }
+    #paymentOverlay #payAmountText { font-size: 22px !important; }
+    #paymentOverlay .qr-box { margin-bottom: 8px !important; }
+    #paymentOverlay .qr-timer { font-size: 11px !important; margin-bottom: 3px !important; }
+    #paymentOverlay .qr-box img { width: 135px !important; padding: 4px !important; border-width: 2px !important; border-radius: 10px !important; }
+    #paymentOverlay .qr-box p { font-size: 10.5px !important; margin-top: 4px !important; }
+    #paymentOverlay .field-group { margin-bottom: 10px !important; }
+    #paymentOverlay .field-group label { font-size: 10.5px !important; margin-bottom: 4px !important; }
+    #paymentOverlay .field-group input { padding: 10px 12px !important; font-size: 13px !important; border-radius: 10px !important; }
+    #paymentOverlay .action-btn { padding: 12px !important; font-size: 14px !important; }
+    #paymentOverlay .regenerate-qr-btn { padding: 6px 12px !important; font-size: 11px !important; margin-bottom: 6px !important; }
     
     .success-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: none; justify-content: center; align-items: center; z-index: 2000; backdrop-filter: blur(8px); }
     .success-modal { background: #FFF; border-radius: 24px; padding: 30px 20px; max-width: 350px; text-align: center; }
@@ -398,12 +443,12 @@
         <div class="gallery-container" id="galleryContainer"></div>
         <h2 id="detailsTitle" style="font-size: 20px; font-weight: 900; margin-bottom: 12px;">ID Title</h2>
         <div class="details-grid">
-          <div class="detail-box"><div class="detail-label">Level</div><div class="detail-value" id="detailsLevel">-</div></div>
-          <div class="detail-box"><div class="detail-label">Rank</div><div class="detail-value" id="detailsRank">-</div></div>
-          <div class="detail-box"><div class="detail-label">Email Bind</div><div class="detail-value" id="detailsEmail">-</div></div>
-          <div class="detail-box"><div class="detail-label">FB Bind</div><div class="detail-value" id="detailsFb">-</div></div>
-          <div class="detail-box" style="grid-column: span 2;"><div class="detail-label">Evo Guns</div><div class="detail-value" id="detailsEvo">-</div></div>
-          <div class="detail-box" style="grid-column: span 2;"><div class="detail-label">Bundles</div><div class="detail-value" id="detailsBundles">-</div></div>
+          <div class="detail-box box-level"><div class="detail-label">⭐ Level</div><div class="detail-value" id="detailsLevel">-</div></div>
+          <div class="detail-box box-rank"><div class="detail-label">🏆 Rank</div><div class="detail-value" id="detailsRank">-</div></div>
+          <div class="detail-box box-email"><div class="detail-label">📧 Email Bind</div><div class="detail-value" id="detailsEmail">-</div></div>
+          <div class="detail-box box-fb"><div class="detail-label">📱 FB Bind</div><div class="detail-value" id="detailsFb">-</div></div>
+          <div class="detail-box box-evo" style="grid-column: span 2;"><div class="detail-label">🔫 Evo Guns</div><div class="detail-value" id="detailsEvo">-</div></div>
+          <div class="detail-box box-bundles" style="grid-column: span 2;"><div class="detail-label">🎁 Bundles</div><div class="detail-value" id="detailsBundles">-</div></div>
         </div>
         <button class="action-btn" id="detailsBuyBtn">Buy This ID Now</button>
       </div>
@@ -531,6 +576,7 @@
   <div id="toastContainer"></div>
   <div class="live-notif-container" id="liveNotifContainer"></div>
 
+  <script src="https://www.youtube.com/iframe_api"></script>
   <script>
     const BASE_URL = "https://raw.githubusercontent.com/forviews1st-hub/ff-id-sale-store/main/id-images/";
     
@@ -567,7 +613,7 @@
     function getTimeMultiplierForHour(hourOfDay) { if (hourOfDay < 6) return 0.2; if (hourOfDay < 12) return 0.6; if (hourOfDay < 17) return 0.9; if (hourOfDay < 23) return 1.3; return 0.5; }
 
     const fallbackData = [
-      { id: "id1", title: "Level 65 | Prime 8 Grandmaster", price: 4000, status: "Available", folder: "id1", video: "", level: 65, rank: "Grandmaster", emailBind: "Yes", fbBind: "No", evoGuns: "15", bundles: "5", tags: ["Rare"] }
+      { id: "id1", title: "Level 87 | Prime 8 Grandmaster", price: 4000, status: "Available", folder: "id1", video: "", level: 87, rank: "Grandmaster", emailBind: "Yes", fbBind: "No", evoGuns: "15", bundles: "5", tags: ["Rare"] }
     ];
     let accountsData = [];
     let filteredData = [];
@@ -575,6 +621,84 @@
     let currentOrder = null;
     let qrTimerInterval = null;
     let qrTimeLeft = 300;
+
+    var ytPlayers = {};
+    var modalYtPlayer = null;
+    var ytApiReady = false;
+    var pendingYtInits = [];
+
+    window.onYouTubeIframeAPIReady = function() {
+      ytApiReady = true;
+      pendingYtInits.forEach(function(fn) { fn(); });
+      pendingYtInits = [];
+    };
+
+    function pauseBgMusicOnVideoPlay() {
+      if (bgMusic && !bgMusic.paused) {
+        bgMusic.pause();
+        isPlaying = false;
+        if (musicBtn) musicBtn.classList.remove('playing');
+      }
+    }
+
+    function pauseAllOtherVideos(exceptId) {
+      Object.keys(ytPlayers).forEach(function(k) {
+        if (k !== exceptId && ytPlayers[k] && ytPlayers[k].pauseVideo) {
+          try { ytPlayers[k].pauseVideo(); } catch(e) {}
+        }
+      });
+      if (modalYtPlayer && exceptId !== 'modal' && modalYtPlayer.pauseVideo) {
+        try { modalYtPlayer.pauseVideo(); } catch(e) {}
+      }
+    }
+
+    function initCardYtPlayer(accId, ytId) {
+      var create = function() {
+        if (ytPlayers[accId]) {
+          try { ytPlayers[accId].destroy(); } catch(e) {}
+          delete ytPlayers[accId];
+        }
+        var el = document.getElementById('yt-card-' + accId);
+        if (!el) return;
+        ytPlayers[accId] = new YT.Player('yt-card-' + accId, {
+          videoId: ytId,
+          playerVars: { modestbranding: 1, rel: 0, controls: 1, fs: 1, playsinline: 1 },
+          events: {
+            onStateChange: function(event) {
+              if (event.data === YT.PlayerState.PLAYING) {
+                pauseBgMusicOnVideoPlay();
+                pauseAllOtherVideos(accId);
+              }
+            }
+          }
+        });
+      };
+      if (ytApiReady) create(); else pendingYtInits.push(create);
+    }
+
+    function initModalYtPlayer(ytId) {
+      var create = function() {
+        if (modalYtPlayer) {
+          try { modalYtPlayer.destroy(); } catch(e) {}
+          modalYtPlayer = null;
+        }
+        var el = document.getElementById('yt-modal-player');
+        if (!el) return;
+        modalYtPlayer = new YT.Player('yt-modal-player', {
+          videoId: ytId,
+          playerVars: { modestbranding: 1, rel: 0, controls: 1, fs: 1, playsinline: 1 },
+          events: {
+            onStateChange: function(event) {
+              if (event.data === YT.PlayerState.PLAYING) {
+                pauseBgMusicOnVideoPlay();
+                pauseAllOtherVideos('modal');
+              }
+            }
+          }
+        });
+      };
+      if (ytApiReady) create(); else pendingYtInits.push(create);
+    }
 
     window.onload = async () => {
       await loadAccounts();
@@ -632,6 +756,8 @@
 
     function renderGrid() {
       const grid = document.getElementById('productGrid');
+      Object.keys(ytPlayers).forEach(function(k) { try { ytPlayers[k].destroy(); } catch(e) {} });
+      ytPlayers = {};
       grid.innerHTML = '';
       if(filteredData.length === 0) {
         grid.innerHTML = '<p style="color:#FFF; text-align:center; width:100%;">No IDs found.</p>';
@@ -648,8 +774,7 @@
         let mediaHtml = '';
         const ytId = getYoutubeVideoId(acc.video);
         if (ytId) {
-            let embedUrl = `https://www.youtube.com/embed/${ytId}?modestbranding=1&rel=0&showinfo=0&controls=1&fs=1&playsinline=1`;
-            mediaHtml = `<iframe src="${embedUrl}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+            mediaHtml = `<div id="yt-card-${acc.id}" class="yt-player-wrap"></div>`;
         } else {
             mediaHtml = `<img src="${acc.mainImage}" class="img-blur" onload="this.classList.remove('img-blur')" onerror="this.onerror=null;this.src='${DEFAULT_THUMB_FALLBACK}'">`;
         }
@@ -677,6 +802,7 @@
                 <span class="live-pulse-dot"></span>
                 <span class="eye">${ICONS.eyeWhite}</span>
                 <span class="vcount">${viewerBase}</span>
+                <span class="vlabel">Live Views</span>
               </div>
               <span class="id-price-note">⚡ Instant Handover</span>
             </div>
@@ -686,6 +812,7 @@
           </div>
         `;
         grid.appendChild(card);
+        if (ytId) { initCardYtPlayer(acc.id, ytId); }
       });
     }
 
@@ -709,12 +836,17 @@
       let videoUrl = currentAccount.video ? currentAccount.video.trim() : "";
       const ytId = getYoutubeVideoId(videoUrl);
 
+      if (modalYtPlayer) {
+          try { modalYtPlayer.destroy(); } catch(e) {}
+          modalYtPlayer = null;
+      }
+
       if (ytId) {
-          let finalUrl = `https://www.youtube.com/embed/${ytId}?modestbranding=1&rel=0&showinfo=0&controls=1&fs=1`;
           galleryContainer.innerHTML = `
-            <iframe src="${finalUrl}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="no-referrer-when-downgrade" loading="lazy"></iframe>
+            <div id="yt-modal-player" class="yt-player-wrap"></div>
             <button class="video-fullscreen-btn" onclick="goVideoFullscreen()">⛶ Fullscreen</button>
           `;
+          initModalYtPlayer(ytId);
       } else {
           galleryContainer.innerHTML = `<img src="${currentAccount.mainImage}" style="width:100%; height:100%; object-fit:contain;" onerror="this.onerror=null;this.src='${DEFAULT_THUMB_FALLBACK}'">`;
       }
@@ -1282,6 +1414,11 @@
     }
 
     function closeModal(id) { 
+      if (id === 'detailsOverlay' && modalYtPlayer) {
+          try { modalYtPlayer.pauseVideo(); } catch(e) {}
+          try { modalYtPlayer.destroy(); } catch(e) {}
+          modalYtPlayer = null;
+      }
       document.getElementById(id).style.display = 'none'; 
       if(!document.querySelector('.modal-overlay[style*="display: flex"]')) {
           document.body.classList.remove('modal-open');
