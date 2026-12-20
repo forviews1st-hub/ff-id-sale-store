@@ -1,7 +1,7 @@
 [
   {
     "id": "id1",
-    "title": "Level 65 | Prime 8 Grandmaster",
+    "title": "Level 87 | Prime 8 Grandmaster",
     "price": 4000,
     "status": "Available",
     "folder": "id1",
@@ -16,7 +16,7 @@
   },
   {
     "id": "id2",
-    "title": "Level 60 | Diamond II",
+    "title": "Level 78 | Diamond II",
     "price": 3500,
     "status": "Available",
     "folder": "id2",
@@ -31,7 +31,7 @@
   },
   {
     "id": "id3",
-    "title": "Level 70 | Heroic",
+    "title": "Level 77 | Heroic",
     "price": 5000,
     "status": "Available",
     "folder": "id3",
@@ -46,7 +46,7 @@
   },
   {
     "id": "id4",
-    "title": "Level 55 | Platinum",
+    "title": "Level 79 | Platinum",
     "price": 2000,
     "status": "Available",
     "folder": "id4",
@@ -61,7 +61,7 @@
   },
   {
     "id": "id5",
-    "title": "Level 80 | Grandmaster",
+    "title": "Level 84 | Grandmaster",
     "price": 8000,
     "status": "Available",
     "folder": "id5",
@@ -76,7 +76,7 @@
   },
   {
     "id": "id6",
-    "title": "Level 50 | Gold",
+    "title": "Level 80 | Gold",
     "price": 1500,
     "status": "Available",
     "folder": "id6",
@@ -91,12 +91,12 @@
   },
   {
     "id": "id7",
-    "title": "Level 68 | Diamond I",
+    "title": "Level 64 | Diamond I",
     "price": 4500,
     "status": "Available",
     "folder": "id7",
     "video": "https://youtu.be/7IQew3qXWT0?si=MCka0Ji4PPL1G1T4",
-    "level": 68,
+    "level": 64,
     "rank": "Diamond I",
     "emailBind": "Yes",
     "fbBind": "No",
@@ -106,7 +106,7 @@
   },
   {
     "id": "id8",
-    "title": "Level 75 | Heroic",
+    "title": "Level 77 | Heroic",
     "price": 6000,
     "status": "Available",
     "folder": "id8",
@@ -121,7 +121,7 @@
   },
   {
     "id": "id9",
-    "title": "Level 45 | Silver",
+    "title": "Level 83 | Silver",
     "price": 1000,
     "status": "Available",
     "folder": "id9",
@@ -136,7 +136,7 @@
   },
   {
     "id": "id10",
-    "title": "Level 90 | Grandmaster",
+    "title": "Level 77 | Grandmaster",
     "price": 10000,
     "status": "Available",
     "folder": "id10",
@@ -151,7 +151,7 @@
   },
   {
     "id": "id11",
-    "title": "Level 60 | Heroic",
+    "title": "Level 74 | Heroic",
     "price": 3000,
     "status": "Available",
     "folder": "id11",
@@ -166,7 +166,7 @@
   },
   {
     "id": "id12",
-    "title": "Level 65 | Grandmaster",
+    "title": "Level 76 | Grandmaster",
     "price": 4000,
     "status": "Available",
     "folder": "id12",
@@ -181,7 +181,7 @@
   },
   {
     "id": "id13",
-    "title": "Level 70 | Grandmaster",
+    "title": "Level 80 | Grandmaster",
     "price": 5000,
     "status": "Available",
     "folder": "id13",
