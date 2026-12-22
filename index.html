@@ -37,6 +37,9 @@
     
     .music-btn.playing { background: var(--green-grad); border-color: #0CFF00; color: #1A1A1A; box-shadow: 0 4px 0 #076B00; animation: musicPulse 2s infinite; }
     @keyframes musicPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+
+    .profile-btn { background: linear-gradient(180deg, #38BDF8 0%, #0284C7 100%); border-color: #7DD3FC; color: #FFF; box-shadow: 0 4px 0 #075985; }
+    .profile-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #075985; }
     
     main { padding: 0 16px 20px; max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
     
@@ -47,12 +50,15 @@
     .hero-trust { display: flex; gap: 10px; font-size: 12.5px; font-weight: 600; color: #F0F0F0; margin-bottom: 20px; }
     
     .hero-buy-btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      background: var(--green-grad); color: #1A1A1A; border: 2px solid #FFFFFF;
-      padding: 15px 28px; border-radius: 18px; font-size: 16px; font-weight: 900;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      background: var(--green-grad); color: #FFEB3B;
+      border: 2px solid #FFFFFF;
+      padding: 13px 22px; border-radius: 16px; font-size: 15px; font-weight: 900;
       cursor: pointer; box-shadow: 0 6px 0 #076B00, 0 10px 20px rgba(0,0,0,0.35);
       text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 16px;
-      transition: transform 0.15s, box-shadow 0.15s; width: 100%; max-width: 340px;
+      transition: transform 0.15s, box-shadow 0.15s;
+      width: auto; max-width: 185px;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.6);
     }
     .hero-buy-btn:hover { filter: brightness(1.05); }
     .hero-buy-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #076B00; }
@@ -113,7 +119,6 @@
     @media (min-width: 600px) { .product-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 1000px) { .product-grid { grid-template-columns: repeat(3, 1fr); } }
     
-    /* ============ PREMIUM FREE FIRE ID CARD DESIGN (PLAN 1) ============ */
     .grid-card { 
         background: var(--deep-yellow-grad); 
         border-radius: 26px; 
@@ -156,9 +161,8 @@
     .yt-player-wrap { position: absolute; inset: 0; width: 100%; height: 100%; }
     .yt-player-wrap iframe { width: 100% !important; height: 100% !important; border: none; display: block; }
     
-    /* Lazy Click-to-Play Thumbnail */
     .video-thumb-wrap { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; background: #000; }
-    .video-thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .video-thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; filter: none !important; }
     .thumb-play-btn { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 60px; height: 60px; border-radius: 50%; background: rgba(255,0,0,0.92); border: 3px solid #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(0,0,0,0.45); pointer-events: none; }
     .thumb-play-btn::before { content: ''; display: block; width: 0; height: 0; border-top: 11px solid transparent; border-bottom: 11px solid transparent; border-left: 18px solid #fff; margin-left: 5px; }
     .video-loading-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.6); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; z-index: 7; }
@@ -342,11 +346,8 @@
     .qr-timer { font-size: 12px; font-weight: 800; color: #FF0000; margin-bottom: 5px; }
     .regenerate-qr-btn { background: #FF0000; color: #FFF; border: none; padding: 8px 16px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; margin-bottom: 10px; display: none; box-shadow: 0 2px 0 #800000; }
     
-    .upi-id-row { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 10.5px; font-weight: 800; color: #8B5A00; margin-top: 4px; }
-    .upi-copy-btn { background: #FFC107; border: 1px solid #C77A00; border-radius: 6px; font-size: 9.5px; font-weight: 800; padding: 3px 7px; cursor: pointer; color: #1A1A1A; }
     .utr-help { font-size: 10px; font-weight: 600; color: #8B7D65; margin-top: -8px; margin-bottom: 10px; line-height: 1.35; }
     .utr-error { font-size: 10px; font-weight: 700; color: #DC2626; margin-top: -8px; margin-bottom: 10px; display: none; }
-    .qr-verified-note { font-size: 9.5px; font-weight: 700; color: #076B00; margin-top: 4px; }
     
     #paymentOverlay .modal { max-width: 340px !important; border-radius: 20px; }
     #paymentOverlay .modal-body { padding: 16px 14px 18px !important; }
@@ -356,7 +357,7 @@
     #paymentOverlay #payAmountText { font-size: 22px !important; }
     #paymentOverlay .qr-box { margin-bottom: 8px !important; }
     #paymentOverlay .qr-timer { font-size: 11px !important; margin-bottom: 3px !important; }
-    #paymentOverlay .qr-box img { width: 140px !important; padding: 4px !important; border-width: 2px !important; border-radius: 10px !important; }
+    #paymentOverlay .qr-box img { width: 175px !important; height: 175px !important; padding: 4px !important; border-width: 2px !important; border-radius: 10px !important; }
     #paymentOverlay .qr-box p { font-size: 10.5px !important; margin-top: 4px !important; }
     #paymentOverlay .field-group { margin-bottom: 10px !important; }
     #paymentOverlay .field-group label { font-size: 10.5px !important; margin-bottom: 4px !important; }
@@ -418,11 +419,11 @@
         <span class="site-brand-name">FF ID Store <span class="verified-logo-tick"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="#0095F6" d="M12 0.5l2.19 1.99 2.86-.31 1.19 2.62 2.71 1.02-.31 2.86L22.7 11l-2.06 2.32.31 2.86-2.71 1.02-1.19 2.62-2.86-.31L12 21.5l-2.19-1.99-2.86.31-1.19-2.62-2.71-1.02.31-2.86L1.3 11l2.06-2.32-.31-2.86 2.71-1.02 1.19-2.62 2.86.31L12 0.5z"/><path fill="#fff" d="M10.86 14.79l-3.4-3.4 1.5-1.5 1.9 1.9 5.18-5.18 1.5 1.5-6.68 6.68z"/></svg></span></span>
       </div>
       <div class="header-actions">
-        <button class="header-icon-btn" id="headerShopBtn" onclick="document.getElementById('store').scrollIntoView({behavior:'smooth'})">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-        </button>
         <button class="header-icon-btn music-btn" id="musicBtn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        </button>
+        <button class="header-icon-btn profile-btn" id="profileBtn" title="Set Name & City">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-3.6 4.4-5.4 8-5.4s6.4 1.8 8 5.4"/></svg>
         </button>
       </div>
     </div>
@@ -435,7 +436,7 @@
       <div class="hero-trust">
         <span>🛡️ Verified IDs</span> <span>•</span> <span>⚡ Instant Handover</span> <span>•</span> <span>🔥 Best Rates</span>
       </div>
-      <button class="hero-buy-btn" onclick="document.getElementById('store').scrollIntoView({behavior:'smooth'})">🛒 Buy Now – View Available IDs</button>
+      <button class="hero-buy-btn" onclick="document.getElementById('store').scrollIntoView({behavior:'smooth'})">🛒 BUY NOW</button>
       <div class="trusted-by-card">
         <div class="trusted-by-avatars" id="trustedByAvatars"></div>
         <div class="trusted-by-text">+<span id="trustedByCount">340</span> buyers trust us</div>
@@ -512,20 +513,13 @@
     </div>
   </div>
 
+  <!-- CHECKOUT (only WhatsApp number) -->
   <div class="modal-overlay" id="checkoutOverlay">
     <div class="modal" style="max-width: 400px;">
       <button class="modal-close" onclick="closeModal('checkoutOverlay')">&times;</button>
       <div class="modal-body">
         <h2 style="font-size: 20px; font-weight: 900; margin-bottom: 5px; text-align:center;">Checkout</h2>
-        <p style="font-size: 12px; color: #666; text-align:center; margin-bottom: 16px;">Enter your details for handover & live purchase record.</p>
-        <div class="field-group">
-          <label>Your Name</label>
-          <input type="text" id="buyerNameInput" placeholder="e.g. Rahul Sharma" maxlength="35">
-        </div>
-        <div class="field-group">
-          <label>City</label>
-          <input type="text" id="buyerCityInput" placeholder="e.g. Delhi" maxlength="25">
-        </div>
+        <p style="font-size: 12px; color: #666; text-align:center; margin-bottom: 20px;">Enter WhatsApp number for handover.</p>
         <div class="field-group">
           <label>WhatsApp Number</label>
           <input type="tel" id="buyerPhone" placeholder="e.g. 9876543210" maxlength="10" inputmode="numeric">
@@ -539,6 +533,7 @@
     </div>
   </div>
 
+  <!-- PAYMENT MODAL (UPI ID row & green line removed; QR bigger) -->
   <div class="modal-overlay" id="paymentOverlay">
     <div class="modal" style="max-width: 400px;">
       <button class="modal-close" onclick="closeModal('paymentOverlay')">&times;</button>
@@ -552,8 +547,6 @@
           <div class="qr-timer" id="qrTimer">⏳ Expires in: 05:00</div>
           <img id="qrImage" src="https://raw.githubusercontent.com/forviews1st-hub/ff-id-sale-store/main/qr-code.png" alt="Payment QR">
           <p style="font-size: 12px; margin-top: 8px; font-weight: 600;">Scan with any UPI app</p>
-          <div class="upi-id-row">UPI ID: <span id="upiIdText">ffidstore@upi</span> <button type="button" class="upi-copy-btn" onclick="copyUpiId()">Copy</button></div>
-          <div class="qr-verified-note">Amount auto-filled in QR • Manual UTR verification</div>
         </div>
         <button type="button" class="regenerate-qr-btn" id="regenerateQrBtn">🔄 Generate New QR</button>
         <div class="field-group">
@@ -588,6 +581,26 @@
         <div style="height: 1px; background: #FDEEC8; margin: 16px 0;"></div>
         <div style="display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; color: #15803D; background: #DCFCE7; padding: 8px 16px; border-radius: 100px; margin-bottom: 12px;">🛡️ Trusted by Verified Buyers</div>
         <div style="font-size: 12px; color: #8B7D65; line-height: 1.6; max-width: 280px; margin: 0 auto;">Join thousands of satisfied customers who trust this seller.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFILE MODAL -->
+  <div class="modal-overlay" id="profileOverlay">
+    <div class="modal" style="max-width: 380px;">
+      <button class="modal-close" onclick="closeModal('profileOverlay')">&times;</button>
+      <div class="modal-body">
+        <h2 style="font-size: 20px; font-weight: 900; margin-bottom: 5px; text-align:center;">Your Profile</h2>
+        <p style="font-size: 12px; color: #666; text-align:center; margin-bottom: 18px;">Name & City yahan save karo — purchase notification/live board me yahi dikhega.</p>
+        <div class="field-group">
+          <label>Your Name</label>
+          <input type="text" id="profileNameInput" placeholder="e.g. Rahul Sharma" maxlength="35">
+        </div>
+        <div class="field-group">
+          <label>City</label>
+          <input type="text" id="profileCityInput" placeholder="e.g. Delhi" maxlength="25">
+        </div>
+        <button class="action-btn" id="saveProfileBtn">Save Profile</button>
       </div>
     </div>
   </div>
@@ -694,9 +707,9 @@
     var BASE_SOLD = 380;
     var BASE_BUYERS = 340;
     var BASE_REVIEWS = 215;
-    var REVIEW_SCALE_REF = 500;
+    var REVIEW_SCALE_REf = 500;
 
-    var UPI_ID = "ffidstore@upi"; /* APNA REAL UPI ID YAHAN DALE */
+    var UPI_ID = "ffidstore@upi";
     var UPI_NAME = "FF ID Store";
 
     function pseudoRandom(seed) { var x = Math.sin(seed) * 10000; return x - Math.floor(x); }
@@ -719,17 +732,53 @@
     var ytApiReady = false;
     var pendingYtInits = [];
 
+    var musicDesired = true;
+    var isPlaying = false;
+
     window.onYouTubeIframeAPIReady = function() {
       ytApiReady = true;
       pendingYtInits.forEach(function(fn) { fn(); });
       pendingYtInits = [];
     };
 
+    function isAnyVideoPlaying() {
+      for (var k in ytPlayers) {
+        if (ytPlayers[k] && typeof ytPlayers[k].getPlayerState === 'function') {
+          try { if (ytPlayers[k].getPlayerState() === 1) return true; } catch(e) {}
+        }
+      }
+      if (modalYtPlayer && typeof modalYtPlayer.getPlayerState === 'function') {
+        try { if (modalYtPlayer.getPlayerState() === 1) return true; } catch(e) {}
+      }
+      return false;
+    }
+
+    function startBgMusic() {
+      if (!musicDesired) return;
+      if (isAnyVideoPlaying()) return;
+      var bg = document.getElementById('bgMusic');
+      var btn = document.getElementById('musicBtn');
+      if (!bg || !bg.paused) return;
+      bg.muted = false;
+      bg.play().then(function() {
+        isPlaying = true;
+        if (btn) btn.classList.add('playing');
+      }).catch(function() {});
+    }
+
     function pauseBgMusicOnVideoPlay() {
-      if (bgMusic && !bgMusic.paused) {
-        bgMusic.pause();
+      var bg = document.getElementById('bgMusic');
+      var btn = document.getElementById('musicBtn');
+      if (bg && !bg.paused) {
+        bg.pause();
         isPlaying = false;
-        if (musicBtn) musicBtn.classList.remove('playing');
+        if (btn) btn.classList.remove('playing');
+      }
+    }
+
+    function resumeBgMusicAfterVideo() {
+      if (musicDesired && !isAnyVideoPlaying()) {
+        startBgMusic();
       }
     }
 
@@ -741,6 +790,16 @@
       });
       if (modalYtPlayer && exceptId !== 'modal' && modalYtPlayer.pauseVideo) {
         try { modalYtPlayer.pauseVideo(); } catch(e) {}
+      }
+    }
+
+    function handleYtStateChange(accId, event) {
+      if (event.data === YT.PlayerState.PLAYING) {
+        try { event.target.setPlaybackQuality('hd1080'); } catch(e) {}
+        pauseBgMusicOnVideoPlay();
+        pauseAllOtherVideos(accId);
+      } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED || event.data === YT.PlayerState.CUED) {
+        setTimeout(resumeBgMusicAfterVideo, 150);
       }
     }
 
@@ -760,13 +819,7 @@
               try { event.target.setPlaybackQuality('hd1080'); } catch(e) {}
               if (autoplay) { try { event.target.playVideo(); } catch(e) {} }
             },
-            onStateChange: function(event) {
-              if (event.data === YT.PlayerState.PLAYING) {
-                try { event.target.setPlaybackQuality('hd1080'); } catch(e) {}
-                pauseBgMusicOnVideoPlay();
-                pauseAllOtherVideos(accId);
-              }
-            }
+            onStateChange: function(event) { handleYtStateChange(accId, event); }
           }
         });
       };
@@ -797,13 +850,7 @@
             onReady: function(event) {
               try { event.target.setPlaybackQuality('hd1080'); } catch(e) {}
             },
-            onStateChange: function(event) {
-              if (event.data === YT.PlayerState.PLAYING) {
-                try { event.target.setPlaybackQuality('hd1080'); } catch(e) {}
-                pauseBgMusicOnVideoPlay();
-                pauseAllOtherVideos('modal');
-              }
-            }
+            onStateChange: function(event) { handleYtStateChange('modal', event); }
           }
         });
       };
@@ -820,9 +867,17 @@
       populateReviewAccOptions();
       injectIcons();
       renderHeroCounters();
-      
+      loadProfileIntoInputs();
+
+      /* Autoplay music on any click / scroll / touch / key */
+      ['click', 'touchstart', 'scroll', 'wheel', 'keydown'].forEach(function(evt) {
+        window.addEventListener(evt, function() {
+          if (musicDesired && !isPlaying && !isAnyVideoPlaying()) startBgMusic();
+        }, { passive: true });
+      });
+
       setInterval(updateCountdowns, 1000);
-      setInterval(fluctuateViewers, 8000); 
+      setInterval(fluctuateViewers, 8000);
       setInterval(updateNotificationTimes, 30000);
       setInterval(updateLiveMetrics, 15000);
     };
@@ -877,7 +932,7 @@
           const folderPath = acc.folder ? acc.folder + '/' : '';
           const mainImg = BASE_URL + folderPath + '1.jpg';
           const ytId = getYoutubeVideoId(acc.video);
-          const thumbImg = ytId ? `https://img.youtube.com/vi/${ytId}/mqdefault.jpg` : mainImg;
+          const thumbImg = ytId ? `https://img.youtube.com/vi/${ytId}/maxresdefault.jpg` : mainImg;
           return { ...acc, mainImage: mainImg, thumbImage: thumbImg };
         });
 
@@ -886,7 +941,7 @@
             const folderPath = acc.folder ? acc.folder + '/' : '';
             const mainImg = BASE_URL + folderPath + '1.jpg';
             const ytId = getYoutubeVideoId(acc.video);
-            const thumbImg = ytId ? `https://img.youtube.com/vi/${ytId}/mqdefault.jpg` : mainImg;
+            const thumbImg = ytId ? `https://img.youtube.com/vi/${ytId}/maxresdefault.jpg` : mainImg;
             return { ...acc, mainImage: mainImg, thumbImage: thumbImg };
         });
       }
@@ -918,7 +973,7 @@
         if (ytId) {
             var thumbSrc = acc.thumbImage || acc.mainImage || DEFAULT_THUMB_FALLBACK;
             mediaHtml = `<div class="video-thumb-wrap" data-video-id="${ytId}" data-acc-id="${acc.id}" onclick="playCardVideo(event, '${acc.id}', '${ytId}')">
-                <img src="${thumbSrc}" loading="lazy" alt="${acc.title}" onerror="this.onerror=null;this.src='${DEFAULT_THUMB_FALLBACK}'">
+                <img src="${thumbSrc}" loading="lazy" alt="${acc.title}" onerror="this.onerror=function(){this.src='https://img.youtube.com/vi/${ytId}/hqdefault.jpg';this.onerror=function(){this.src='${DEFAULT_THUMB_FALLBACK}';};};">
                 <div class="thumb-play-btn"></div>
             </div>`;
         } else {
@@ -1014,8 +1069,6 @@
     document.getElementById('detailsBuyBtn').onclick = () => {
       closeModal('detailsOverlay');
       document.getElementById('checkoutPrice').textContent = '₹' + currentAccount.price;
-      document.getElementById('buyerNameInput').value = '';
-      document.getElementById('buyerCityInput').value = '';
       document.getElementById('buyerPhone').value = '';
       updateProceedToPayState();
       document.getElementById('checkoutOverlay').style.display = 'flex';
@@ -1023,18 +1076,13 @@
     };
 
     function updateProceedToPayState() {
-      var name = document.getElementById('buyerNameInput').value.trim();
-      var city = document.getElementById('buyerCityInput').value.trim();
       var phone = document.getElementById('buyerPhone').value.trim();
       var btn = document.getElementById('proceedToPayBtn');
-      var ok = name.length >= 2 && city.length >= 2 && phone.length === 10;
+      var ok = phone.length === 10;
       btn.disabled = !ok;
       btn.style.background = ok ? 'var(--green-grad)' : '#CCC';
     }
 
-    ['buyerNameInput','buyerCityInput'].forEach(function(id) {
-      document.getElementById(id).addEventListener('input', updateProceedToPayState);
-    });
     document.getElementById('buyerPhone').addEventListener('input', function() {
       this.value = this.value.replace(/\D/g, '');
       updateProceedToPayState();
@@ -1062,11 +1110,6 @@
       var url = 'https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=' + encodeURIComponent(link) + '&t=' + Date.now();
       img.onerror = function() { this.onerror = null; this.src = 'https://raw.githubusercontent.com/forviews1st-hub/ff-id-sale-store/main/qr-code.png'; };
       img.src = url;
-      var t = document.getElementById('upiIdText'); if (t) t.textContent = UPI_ID;
-    }
-
-    function copyUpiId() {
-      try { navigator.clipboard.writeText(UPI_ID); showToast('UPI ID copied!'); } catch(e) { showToast('Copy manually: ' + UPI_ID); }
     }
 
     document.getElementById('txnIdInput').addEventListener('input', function() {
@@ -1097,8 +1140,9 @@
         document.body.classList.remove('modal-open');
         btn.textContent = 'Confirm Payment';
 
-        var buyerName = document.getElementById('buyerNameInput').value.trim() || 'Verified Buyer';
-        var buyerCity = document.getElementById('buyerCityInput').value.trim() || 'India';
+        var profile = getUserProfile();
+        var buyerName = profile.name || 'Verified Buyer';
+        var buyerCity = profile.city || 'India';
         var buyerPhone = document.getElementById('buyerPhone').value.trim();
 
         currentOrder = { title: currentAccount.title, txn: txn, phone: buyerPhone, price: currentAccount.price, id: currentAccount.id, name: buyerName, city: buyerCity };
@@ -1149,25 +1193,56 @@
       window.open(`https://wa.me/${sellerPhone}?text=${encodeURIComponent(msg)}`, '_blank');
     };
 
+    /* ===== MUSIC BUTTON ===== */
     const bgMusic = document.getElementById('bgMusic');
     const musicBtn = document.getElementById('musicBtn');
-    let isPlaying = false;
     
-    musicBtn.onclick = () => {
-        bgMusic.muted = false;
+    musicBtn.onclick = (e) => {
+        e.stopPropagation();
         if (bgMusic.paused) {
-            bgMusic.play().then(() => {
-                isPlaying = true;
-                musicBtn.classList.add('playing');
-            }).catch((err) => {
-                showToast("Music load nahi hua ya browser ne block kiya!");
-            });
+            musicDesired = true;
+            startBgMusic();
         } else {
+            musicDesired = false;
             bgMusic.pause();
             isPlaying = false;
             musicBtn.classList.remove('playing');
         }
     };
+
+    /* ===== PROFILE MODAL (Name & City) ===== */
+    const PROFILE_KEY = 'ff_user_profile_v1';
+
+    function getUserProfile() {
+      try {
+        var p = JSON.parse(localStorage.getItem(PROFILE_KEY) || '{}');
+        return { name: (p.name || '').trim(), city: (p.city || '').trim() };
+      } catch(e) { return { name: '', city: '' }; }
+    }
+
+    function loadProfileIntoInputs() {
+      var p = getUserProfile();
+      var n = document.getElementById('profileNameInput');
+      var c = document.getElementById('profileCityInput');
+      if (n) n.value = p.name;
+      if (c) c.value = p.city;
+    }
+
+    document.getElementById('profileBtn').addEventListener('click', function() {
+      loadProfileIntoInputs();
+      document.getElementById('profileOverlay').style.display = 'flex';
+      document.body.classList.add('modal-open');
+    });
+
+    document.getElementById('saveProfileBtn').addEventListener('click', function() {
+      var name = document.getElementById('profileNameInput').value.trim();
+      var city = document.getElementById('profileCityInput').value.trim();
+      if (name.length < 2) { showAlert('Name Required', 'Please enter your name.', '👤'); return; }
+      if (city.length < 2) { showAlert('City Required', 'Please enter your city.', '📍'); return; }
+      localStorage.setItem(PROFILE_KEY, JSON.stringify({ name: name, city: city }));
+      closeModal('profileOverlay');
+      showToast('Profile saved successfully!');
+    });
 
     const firstNames = ['Aarav', 'Vivaan', 'Aditya', 'Arjun', 'Rohan', 'Karan', 'Rahul', 'Amit', 'Vikram', 'Raj', 'Suraj', 'Priya', 'Sneha', 'Ritu', 'Neha', 'Piyush'];
     const cities = ['Delhi', 'Mumbai', 'Bangalore', 'Pune', 'Hyderabad', 'Jaipur', 'Chennai', 'Kolkata', 'Surat', 'Lucknow', 'Indore'];
@@ -1333,7 +1408,7 @@
         var elapsedMin = Math.max(0, (Date.now() - (review.submittedAt || Date.now())) / 60000);
         return Math.floor((review.helpful || 1) + elapsedMin * (0.06 * rateFactor));
       }
-      var scale = m.buyers / REVIEW_SCALE_REF;
+      var scale = m.buyers / 500;
       return Math.floor((review.helpful || 0) * scale * rateFactor);
     }
 
@@ -1344,7 +1419,7 @@
         var elapsedMin = Math.max(0, (Date.now() - (review.submittedAt || Date.now())) / 60000);
         return Math.floor((review.more || 0) + elapsedMin * (0.20 * rateFactor));
       }
-      var scale = m.buyers / REVIEW_SCALE_REF;
+      var scale = m.buyers / 500;
       return Math.floor((review.more || 0) * scale * rateFactor);
     }
 
@@ -1785,9 +1860,9 @@
         <p>Last Updated: December 2026. This Privacy Policy explains how FF ID Store collects, uses, and protects your information when you use our website to purchase Free Fire accounts.</p>
         <h3>1. Information We Collect</h3>
         <ul>
-          <li><b>Order Details:</b> Buyer name, city, WhatsApp number, selected account, and Transaction ID (UTR).</li>
+          <li><b>Order Details:</b> Buyer name, city (saved from profile), WhatsApp number, selected account, and Transaction ID (UTR).</li>
           <li><b>Payment Reference:</b> UPI transaction reference/UTR provided by you solely for manual payment verification. We never ask for UPI PIN, card CVV, OTP, or bank passwords.</li>
-          <li><b>Local Preferences:</b> Reviews, helpful votes, and avatar cache may be stored in your browser's localStorage.</li>
+          <li><b>Local Preferences:</b> Reviews, helpful votes, profile info, and avatar cache may be stored in your browser's localStorage.</li>
           <li><b>Technical Data:</b> Standard browser/device info and IP-level request logs used for security and abuse prevention.</li>
         </ul>
         <h3>2. How We Use Your Information</h3>
@@ -1797,7 +1872,7 @@
         <h3>4. Account Handover & Data</h3>
         <p>After payment verification, account login details are shared on WhatsApp. We recommend immediately changing the password, linked email, and recovery options. Once handover is complete, you are responsible for safeguarding the account.</p>
         <h3>5. Cookies & Local Storage</h3>
-        <p>We may use localStorage to remember avatar caches, submitted reviews, and helpful votes for better experience. You can clear browser storage anytime.</p>
+        <p>We may use localStorage to remember avatar caches, submitted reviews, profile details, and helpful votes for better experience. You can clear browser storage anytime.</p>
         <h3>6. Third-Party Embeds</h3>
         <p>Product videos are embedded from YouTube. YouTube may collect playback data as per its own privacy policy. We are not affiliated with YouTube, Garena, or Free Fire.</p>
         <h3>7. Data Retention & Security</h3>
@@ -1850,6 +1925,7 @@
           try { modalYtPlayer.pauseVideo(); } catch(e) {}
           try { modalYtPlayer.destroy(); } catch(e) {}
           modalYtPlayer = null;
+          setTimeout(resumeBgMusicAfterVideo, 200);
       }
       document.getElementById(id).style.display = 'none'; 
       if(!document.querySelector('.modal-overlay[style*="display: flex"]')) {
@@ -1910,10 +1986,13 @@
     }
 
     function applyImageBlur() {
-      document.querySelectorAll('img, video').forEach(function(el) {
-        if (!el.classList.contains('img-blur')) { el.classList.add('img-blur'); }
-        if (el.tagName === 'IMG' && el.complete) { el.classList.remove('img-blur'); } 
-        else { el.addEventListener('load', function() { this.classList.remove('img-blur'); }); el.addEventListener('error', function() { this.classList.remove('img-blur'); }); }
+      document.querySelectorAll('img.img-blur, video.img-blur').forEach(function(el) {
+        if (el.tagName === 'IMG' && el.complete) {
+          el.classList.remove('img-blur');
+        } else {
+          el.addEventListener('load', function() { this.classList.remove('img-blur'); }, { once: true });
+          el.addEventListener('error', function() { this.classList.remove('img-blur'); }, { once: true });
+        }
       });
     }
 
@@ -1967,8 +2046,9 @@
     });
 
     document.getElementById('writeReviewBtn').addEventListener('click', function() {
-      document.getElementById('reviewNameInput').value = '';
-      document.getElementById('reviewCityInput').value = '';
+      var prof = getUserProfile();
+      document.getElementById('reviewNameInput').value = prof.name || '';
+      document.getElementById('reviewCityInput').value = prof.city || '';
       document.getElementById('reviewTextInput').value = '';
       document.getElementById('reviewAccSelect').value = '';
       document.getElementById('reviewAccCustom').value = '';
